@@ -1,526 +1,377 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#111016">
-<meta name="description" content="Portfolio de Mathis Slezakowa, journaliste et monteur vidéo.">
-<title>Mathis Slezakowa — Journaliste & Monteur vidéo</title>
+<meta name="description" content="Mathis Slezakowa, journaliste et monteur vidéo. Montage YouTube, réseaux sociaux, reportage et publicité.">
+<title>Mathis Slezakowa | Journaliste et monteur vidéo</title>
 <link rel="icon" type="image/png" href="/favicon.png?v=2">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@100;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Montserrat:wght@100;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
   --bg:#111016;
   --panel:#1C1925;
+  --footer:#17131E;
   --lime:#D7FF38;
   --violet:#D65AFF;
   --text:#F4F0F7;
   --muted:#B7AEC2;
   --line:#39333F;
+  --radius:14px;
+  --pad:max(5%, 20px);
 }
 
 * { box-sizing:border-box; }
-
-html { scroll-behavior:smooth; }
-
+html { scroll-behavior:smooth; scroll-padding-top:70px; }
 body {
   margin:0;
   background:var(--bg);
   color:var(--text);
   font-family:"DM Sans",sans-serif;
+  -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
 }
-
 a { color:inherit; text-decoration:none; }
-button { font:inherit; }
+button { font:inherit; color:inherit; }
 img { max-width:100%; display:block; }
+:focus-visible { outline:3px solid var(--lime); outline-offset:4px; }
 
-:focus-visible {
-  outline:3px solid var(--lime);
-  outline-offset:4px;
+.container { max-width:1200px; margin:0 auto; }
+
+/* ==============================
+   BARRE DU HAUT
+============================== */
+
+.topbar {
+  position:sticky;
+  top:0;
+  z-index:50;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding:14px var(--pad);
+  background:rgba(17,16,22,.88);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
 }
+
+.topbar-name {
+  font-family:Montserrat,sans-serif;
+  font-weight:800;
+  font-size:15px;
+  letter-spacing:-.3px;
+  white-space:nowrap;
+}
+.topbar-name span { color:var(--lime); }
+
+.topbar nav { display:flex; align-items:center; gap:26px; font-size:14px; }
+.topbar nav a:not(.btn) { color:var(--muted); transition:color .25s; }
+.topbar nav a:not(.btn):hover { color:var(--lime); }
+
+/* ==============================
+   BOUTONS
+============================== */
+
+.btn {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:13px 24px;
+  border-radius:50px;
+  font-size:14px;
+  font-weight:700;
+  border:1px solid var(--lime);
+  transition:background .25s,color .25s,border-color .25s,transform .25s;
+}
+.btn-primary { background:var(--lime); color:var(--bg); }
+.btn-primary:hover { background:var(--violet); border-color:var(--violet); color:var(--bg); transform:translateY(-2px); }
+.btn-ghost { color:var(--lime); }
+.btn-ghost:hover { border-color:var(--violet); color:var(--violet); transform:translateY(-2px); }
+.btn-small { padding:9px 18px; font-size:13px; }
 
 /* ==============================
    ACCUEIL
 ============================== */
 
-.hero {
-  min-height:62svh;
-  padding:65px 5% 85px;
-  display:flex;
-  justify-content:center;
+.hero { padding:70px var(--pad) 80px; }
+
+.hero .container {
+  display:grid;
+  grid-template-columns:minmax(0,5fr) minmax(0,6fr);
+  gap:60px;
   align-items:center;
-  position:relative;
-  text-align:center;
 }
 
 .hero h1 {
   font-family:Montserrat,sans-serif;
-  font-size:clamp(35px,6.5vw,105px);
-  line-height:1.1;
+  font-size:clamp(40px,5.4vw,84px);
+  line-height:1.02;
   letter-spacing:-3px;
-  white-space:nowrap;
   margin:0;
 }
-
-.hero-firstname {
-  font-weight:100;
-  color:var(--lime);
-}
-
-.hero-lastname {
-  font-weight:800;
-  color:var(--violet);
-}
-
+.hero-firstname { display:block; font-weight:100; color:var(--lime); animation:reveal .9s ease both; }
+.hero-lastname { display:block; font-weight:800; color:var(--violet); animation:reveal .9s ease .2s both; }
 .hero-dot { color:var(--lime); }
 
-.hero h2 {
-  font-size:clamp(14px,1.6vw,22px);
-  font-weight:400;
-  margin:18px 0 0;
+.hero-role {
+  margin:22px 0 0;
+  font-size:clamp(17px,1.6vw,22px);
+  font-weight:500;
+  animation:reveal .9s ease .4s both;
 }
 
-.scroll-indicator {
-  position:absolute;
-  bottom:20px;
-  left:50%;
-  transform:translateX(-50%);
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:9px;
+.hero-pitch {
+  max-width:460px;
+  margin:14px 0 30px;
   color:var(--muted);
-  font-size:10px;
-  font-weight:700;
-  letter-spacing:2px;
-  white-space:nowrap;
-  transition:color .3s;
+  font-size:15px;
+  line-height:1.7;
+  animation:reveal .9s ease .5s both;
 }
 
-.scroll-indicator:hover { color:var(--lime); }
+.hero-actions { display:flex; flex-wrap:wrap; gap:12px; animation:reveal .9s ease .6s both; }
 
-.scroll-arrow {
-  color:var(--lime);
-  font-size:26px;
-  animation:arrowFloat 2s ease-in-out infinite;
+.hero-video { animation:reveal .9s ease .35s both; }
+.hero-video .video-frame { border-color:var(--violet); box-shadow:0 30px 70px rgba(0,0,0,.5), 0 0 60px rgba(214,90,255,.12); }
+
+.hero-video-caption {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  margin-top:14px;
+  font-size:13px;
+  color:var(--muted);
 }
+.hero-video-caption strong { color:var(--text); font-weight:700; }
 
-@keyframes arrowFloat {
-  50% { transform:translateY(8px); }
+@keyframes reveal {
+  from { opacity:0; transform:translateY(25px); filter:blur(6px); }
+  to { opacity:1; transform:none; filter:none; }
 }
 
 /* ==============================
    SECTIONS
 ============================== */
 
-.portfolio-section {
-  padding:100px 12%;
-  border-top:1px solid var(--line);
-}
+.section { padding:90px var(--pad); border-top:1px solid var(--line); }
+.section-alt { background:var(--panel); }
 
-.trust-section,
-.social-section,
-.about-section,
-.gear-section {
-  background:var(--panel);
-}
-
-.section-heading { margin-bottom:45px; }
-
-.section-heading h2,
-.contact-title {
+.section-title {
   font-family:Montserrat,sans-serif;
-  font-size:clamp(30px,3.5vw,52px);
+  font-size:clamp(30px,3.4vw,50px);
   font-weight:700;
   letter-spacing:-1.5px;
   line-height:1.15;
-  margin:0;
+  margin:0 0 12px;
 }
+.title-lime { color:var(--lime); }
+.title-lime span { color:var(--violet); }
+.title-violet { color:var(--violet); }
+.title-violet span { color:var(--lime); }
 
-.trust-section h2,
-.social-section h2,
-.about-section h2 {
-  color:var(--lime);
-}
-
-.journalism-section h2,
-.personal-section h2,
-.gear-section h2 {
-  color:var(--violet);
-}
-
-.section-heading h2 span { color:var(--lime); }
-
-.trust-section h2 span,
-.social-section h2 span,
-.about-section h2 span {
-  color:var(--violet);
-}
+.section-lead { margin:0 0 45px; color:var(--muted); font-size:15px; line-height:1.7; max-width:620px; }
 
 /* ==============================
-   ILS M'ONT FAIT CONFIANCE
+   RÉFÉRENCES
 ============================== */
 
-.trust-section { overflow:hidden; }
+.refs { padding:55px var(--pad); }
 
-.trust-grid {
-  position:relative;
-  height:400px;
-  width:100%;
-  perspective:1200px;
-  overflow:hidden;
+.refs-head {
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px 30px;
+  margin-bottom:30px;
+}
+.refs-head h2 {
+  margin:0;
+  font-family:Montserrat,sans-serif;
+  font-size:clamp(22px,2.2vw,30px);
+  letter-spacing:-.8px;
+  color:var(--lime);
+}
+.refs-head h2 span { color:var(--violet); }
+.refs-head p { margin:0; color:var(--muted); font-size:14px; }
+.refs-head p strong { color:var(--text); }
+
+.refs-list {
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:18px;
+  list-style:none;
+  margin:0;
+  padding:0;
 }
 
-.trust-card {
-  position:absolute;
-  left:50%;
-  top:55px;
-  width:210px;
-  height:300px;
+.ref {
   display:flex;
   flex-direction:column;
   align-items:center;
-  gap:10px;
+  gap:6px;
   text-align:center;
-  opacity:0;
-  pointer-events:none;
-  z-index:var(--depth,0);
-  transform:
-    translateX(-50%)
-    translateX(var(--x,0px))
-    translateZ(var(--z,-300px))
-    scale(var(--scale,.6))
-    rotateY(var(--rotate,0deg));
-  will-change:transform,opacity;
-  transition:opacity .12s linear,filter .12s linear;
 }
-
-.trust-card.is-visible { pointer-events:auto; }
-
-.trust-card img {
-  width:180px;
-  height:180px;
+.ref img {
+  width:84px;
+  height:84px;
   border-radius:50%;
   object-fit:cover;
-  border:3px solid transparent;
-  transition:border-color .3s,transform .3s,box-shadow .3s;
+  background:var(--line);
+  border:2px solid transparent;
+  margin-bottom:6px;
+  transition:border-color .3s,transform .3s;
 }
-
-.trust-card.is-focused img { border-color:var(--lime); }
-
-.trust-card span {
-  font-weight:700;
-  transition:color .3s;
-}
-
-.follower-count {
-  color:var(--muted);
-  font-size:13px;
-  transition:color .3s;
-}
-
-.trust-card:hover img,
-.trust-card:focus-visible img {
-  transform:scale(1.1);
-  border-color:var(--violet);
-  box-shadow:0 0 0 2px rgba(214,90,255,.2);
-}
-
-.trust-card:hover span,
-.trust-card:focus-visible span {
-  color:var(--lime);
-}
-
-.trust-card:hover .follower-count,
-.trust-card:focus-visible .follower-count {
-  color:var(--violet);
-}
+.ref:hover img, .ref:focus-visible img { border-color:var(--lime); transform:scale(1.06); }
+.ref-name { font-weight:700; font-size:14px; transition:color .3s; }
+.ref:hover .ref-name { color:var(--lime); }
+.ref-count { color:var(--muted); font-size:12px; }
 
 /* ==============================
-   SATURNE — VERSION ORDINATEUR
+   VIDÉOS (CHARGEMENT AU CLIC)
 ============================== */
 
-.journalism-section,
-.social-section {
-  padding-left:4%;
-  padding-right:4%;
-  overflow:hidden;
-}
-
-.journalism-section .section-heading,
-.social-section .section-heading {
-  max-width:1300px;
-  margin:0 auto 25px;
-}
-
-.orbit-scene {
+.video-frame {
   position:relative;
-  width:100%;
-  height:740px;
-  overflow:visible;
-  isolation:isolate;
-  background:
-    radial-gradient(
-      ellipse at 50% 50%,
-      rgba(214,90,255,.10),
-      transparent 57%
-    );
-}
-
-.orbit-decoration {
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  z-index:0;
-}
-
-.orbit-decoration .star {
-  position:absolute;
-  width:3px;
-  height:3px;
-  border-radius:50%;
-  background:var(--lime);
-  opacity:.45;
-}
-
-.orbit-decoration .star:nth-child(1) { top:13%;left:15%; }
-.orbit-decoration .star:nth-child(2) { top:22%;left:81%;background:var(--violet); }
-.orbit-decoration .star:nth-child(3) { top:77%;left:10%; }
-.orbit-decoration .star:nth-child(4) { top:84%;left:87%;background:var(--violet); }
-.orbit-decoration .star:nth-child(5) { top:15%;left:57%;opacity:.3; }
-.orbit-decoration .star:nth-child(6) { top:71%;left:64%;opacity:.3; }
-
-.orbit-path {
-  position:absolute;
-  left:50%;
-  top:50%;
-  width:84%;
-  height:44%;
-  border:2px solid rgba(214,90,255,.33);
-  border-radius:50%;
-  transform:translate(-50%,-50%) rotate(-8deg);
-  box-shadow:0 0 35px rgba(214,90,255,.08);
-  pointer-events:none;
-  z-index:0;
-}
-
-.orbit-center {
-  position:absolute;
-  left:50%;
-  top:50%;
-  width:170px;
-  height:170px;
-  border-radius:50%;
-  transform:translate(-50%,-50%);
-  background:
-    radial-gradient(circle at 30% 24%,rgba(214,90,255,.4),transparent 45%),
-    radial-gradient(circle at 70% 75%,rgba(215,255,56,.1),transparent 55%),
-    linear-gradient(135deg,#352344,#17121E);
-  border:1px solid rgba(214,90,255,.35);
-  box-shadow:
-    0 0 75px rgba(214,90,255,.15),
-    inset -25px -25px 45px rgba(0,0,0,.4);
-  z-index:1;
-  pointer-events:none;
-}
-
-.orbit-center::before {
-  content:"";
-  position:absolute;
-  inset:30px;
-  border:1px solid rgba(215,255,56,.25);
-  border-radius:50%;
-}
-
-.orbit-center::after {
-  content:"";
-  position:absolute;
-  left:50%;
-  top:50%;
-  width:10px;
-  height:10px;
-  border-radius:50%;
-  background:var(--lime);
-  transform:translate(-50%,-50%);
-  box-shadow:0 0 22px rgba(215,255,56,.5);
-}
-
-.orbit-ring {
-  position:absolute;
-  inset:0;
-  cursor:grab;
-  touch-action:pan-y;
-  user-select:none;
-  -webkit-user-select:none;
-  z-index:2;
-}
-
-.orbit-ring.is-dragging { cursor:grabbing; }
-
-.orbit-card {
-  position:absolute;
-  left:50%;
-  top:50%;
-  width:var(--card-width,250px);
-  z-index:var(--z,2);
-  opacity:var(--opacity,1);
-  filter:blur(var(--blur,0px));
-  transform:
-    translate(-50%,-50%)
-    translate(var(--x,0px),var(--y,0px))
-    scale(var(--scale,.7))
-    rotateY(var(--rotate,0deg));
-  transform-origin:center;
-  pointer-events:none;
-  will-change:transform,opacity;
-}
-
-.orbit-card.vertical { --card-width:205px; }
-.orbit-card.horizontal { --card-width:350px; }
-
-.orbit-card.is-front { pointer-events:auto; }
-
-.orbit-card .video-frame {
-  position:relative;
-  width:100%;
+  aspect-ratio:16/9;
+  border-radius:var(--radius);
   overflow:hidden;
-  border-radius:15px;
-  border:2px solid rgba(214,90,255,.35);
-  background:#100E16;
-  box-shadow:0 20px 50px rgba(0,0,0,.45);
-  transition:
-    transform .35s cubic-bezier(.22,1,.36,1),
-    border-color .3s,
-    box-shadow .3s;
+  background:#17131E;
+  border:2px solid rgba(214,90,255,.25);
+  transition:border-color .3s,box-shadow .3s;
 }
+.video-frame.is-vertical { aspect-ratio:9/16; }
 
-.orbit-card.vertical .video-frame { aspect-ratio:9/16; }
-.orbit-card.horizontal .video-frame { aspect-ratio:16/9; }
+.video-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
 
-.orbit-card.is-front .video-frame {
-  border-color:var(--violet);
-  box-shadow:0 25px 65px rgba(0,0,0,.55);
-}
-
-.orbit-card.is-front:hover .video-frame,
-.orbit-card.is-front:focus-within .video-frame {
-  transform:scale(1.12);
-  border-color:var(--lime);
-  box-shadow:
-    0 30px 75px rgba(0,0,0,.6),
-    0 0 0 3px rgba(215,255,56,.2);
-}
-
-.video-frame iframe {
+.video-play {
   position:absolute;
   inset:0;
   width:100%;
   height:100%;
+  padding:0;
   border:0;
+  background:none;
+  cursor:pointer;
+}
+.video-play img { width:100%; height:100%; object-fit:cover; transition:transform .5s ease,opacity .3s; }
+
+.video-play::after {
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:62px;
+  height:62px;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%23111016'/%3E%3C/svg%3E") center/26px no-repeat,
+    var(--lime);
+  box-shadow:0 8px 30px rgba(0,0,0,.45);
+  transition:transform .3s,background-color .3s;
 }
 
-.orbit-card iframe { pointer-events:none; }
-.orbit-card.is-front iframe { pointer-events:auto; }
+.video-play:hover img { transform:scale(1.04); opacity:.85; }
+.video-play:hover::after { transform:translate(-50%,-50%) scale(1.1); }
 
-.video-caption {
-  padding:13px 5px 0;
-  text-align:center;
-}
-
-.video-caption h3 {
-  margin:0;
-  font-size:14px;
+.video-play.is-placeholder {
+  display:flex;
+  align-items:flex-end;
+  justify-content:flex-start;
+  padding:16px;
+  background:
+    radial-gradient(circle at 30% 25%,rgba(214,90,255,.35),transparent 55%),
+    radial-gradient(circle at 75% 80%,rgba(215,255,56,.12),transparent 55%),
+    linear-gradient(140deg,#2A1F36,#17121E);
+  font-size:13px;
   font-weight:700;
-  transition:color .3s;
-}
-
-.video-caption p {
-  margin:6px 0 0;
-  font-size:12px;
-  color:var(--muted);
-  transition:color .3s;
-}
-
-.orbit-card:hover .video-caption h3,
-.orbit-card:focus-within .video-caption h3 {
-  color:var(--lime);
-}
-
-.orbit-card:hover .video-caption p,
-.orbit-card:focus-within .video-caption p {
-  color:var(--violet);
+  text-align:left;
 }
 
 /* ==============================
-   PERSONNEL — DÉFILEMENT AUTO
+   SÉLECTION
 ============================== */
 
-.personal-gallery {
-  display:flex;
-  gap:22px;
-  overflow-x:auto;
-  overflow-y:hidden;
-  padding:30px 8px 45px;
-  scroll-snap-type:x proximity;
-  scroll-behavior:auto;
-  scrollbar-width:thin;
-  scrollbar-color:var(--violet) transparent;
+.work-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:40px 28px;
 }
 
-.personal-gallery .video-card {
-  flex:0 0 clamp(270px,38vw,440px);
-  scroll-snap-align:start;
-  transition:transform .35s cubic-bezier(.22,1,.36,1);
-  transform-origin:center center;
-}
-
-.personal-gallery .video-frame {
-  aspect-ratio:16/9;
-  position:relative;
-  border-radius:14px;
-  background:#17131E;
-  overflow:hidden;
-  border:2px solid rgba(214,90,255,.25);
-  transition:border-color .3s,box-shadow .3s;
-}
-
-.personal-gallery .video-caption { text-align:left; }
-
-.personal-gallery .video-caption h3 {
-  line-height:1.5;
-}
-
-.personal-gallery .video-caption p {
-  font-weight:700;
-  letter-spacing:.5px;
-}
-
-.personal-gallery .video-card:hover,
-.personal-gallery .video-card:focus-within {
-  transform:translateY(-7px) scale(1.035);
-}
-
-.personal-gallery .video-card:hover .video-frame,
-.personal-gallery .video-card:focus-within .video-frame {
+.work-card .video-frame { margin-bottom:16px; }
+.work-card:hover .video-frame,
+.work-card:focus-within .video-frame {
   border-color:var(--violet);
-  box-shadow:
-    0 14px 35px rgba(0,0,0,.35),
-    0 0 0 2px rgba(214,90,255,.2);
+  box-shadow:0 16px 40px rgba(0,0,0,.4), 0 0 0 2px rgba(214,90,255,.2);
 }
 
-.personal-gallery .video-card:hover h3,
-.personal-gallery .video-card:focus-within h3 {
+.tag {
+  display:inline-block;
+  margin-bottom:9px;
+  padding:4px 10px;
+  border-radius:30px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.6px;
+  text-transform:uppercase;
+}
+.tag-journalisme { color:var(--lime); background:rgba(215,255,56,.08); border:1px solid rgba(215,255,56,.3); }
+.tag-reseaux { color:var(--violet); background:rgba(214,90,255,.08); border:1px solid rgba(214,90,255,.35); }
+.tag-pub { color:var(--text); background:rgba(255,255,255,.04); border:1px solid var(--line); }
+.tag-perso { color:var(--muted); background:transparent; border:1px solid var(--line); }
+
+.work-card h3 { margin:0; font-size:16px; line-height:1.4; transition:color .3s; }
+.work-card:hover h3 { color:var(--lime); }
+.work-meta { margin:6px 0 0; font-size:13px; color:var(--muted); line-height:1.5; }
+
+/* ==============================
+   TOUS LES PROJETS
+============================== */
+
+.all-projects { margin-top:60px; border-top:1px solid var(--line); padding-top:35px; }
+
+.all-projects summary {
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  list-style:none;
+  cursor:pointer;
+  padding:13px 24px;
+  border:1px solid var(--lime);
+  border-radius:50px;
   color:var(--lime);
+  font-size:14px;
+  font-weight:700;
+  transition:color .25s,border-color .25s;
 }
+.all-projects summary::-webkit-details-marker { display:none; }
+.all-projects summary::after { content:"+"; font-size:18px; line-height:1; }
+.all-projects[open] summary::after { content:"−"; }
+.all-projects summary:hover { color:var(--violet); border-color:var(--violet); }
 
-.personal-gallery .video-card:hover p,
-.personal-gallery .video-card:focus-within p {
+.all-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:32px 22px;
+  margin-top:40px;
+}
+.all-grid .work-card h3 { font-size:14px; }
+.all-grid .work-meta { font-size:12px; }
+
+.all-group-title {
+  grid-column:1/-1;
+  margin:10px 0 -10px;
+  font-family:Montserrat,sans-serif;
+  font-size:18px;
+  letter-spacing:-.4px;
   color:var(--violet);
 }
 
@@ -528,18 +379,12 @@ img { max-width:100%; display:block; }
    À PROPOS
 ============================== */
 
-.about-section {
-  padding-top:70px;
-  padding-bottom:75px;
-}
-
-.about-layout {
+.about {
   display:grid;
-  grid-template-columns:minmax(0,280px) minmax(0,1fr);
+  grid-template-columns:260px minmax(0,1fr);
+  gap:55px;
   align-items:center;
-  gap:45px;
-  max-width:950px;
-  margin:auto;
+  max-width:980px;
 }
 
 .about-photo {
@@ -548,442 +393,76 @@ img { max-width:100%; display:block; }
   overflow:hidden;
   background:#292333;
   border:2px solid transparent;
-  transition:transform .35s,border-color .35s;
+  transition:border-color .35s;
 }
+.about-photo:hover { border-color:var(--violet); }
+.about-photo img { width:100%; height:100%; object-fit:cover; }
 
-.about-photo:hover {
-  transform:scale(1.035);
-  border-color:var(--violet);
-}
-
-.about-photo img {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
-
-.about-content h3 {
+.about h3 {
   font-family:Montserrat,sans-serif;
-  font-size:clamp(25px,2.7vw,38px);
+  font-size:clamp(24px,2.5vw,34px);
   line-height:1.2;
   letter-spacing:-1px;
-  margin:0 0 20px;
+  margin:0 0 18px;
 }
+.about h3 span { color:var(--lime); }
+.about p { margin:0 0 14px; color:var(--muted); font-size:15px; line-height:1.75; }
 
-.about-content h3 span {
-  color:var(--lime);
-}
-
-.about-content p {
-  font-size:14px;
-  line-height:1.75;
-  color:var(--muted);
-}
-
-.about-link {
-  display:inline-flex;
-  gap:15px;
-  margin-top:15px;
-  padding-bottom:8px;
-  color:var(--lime);
-  font-size:14px;
+.about-tools { margin-top:24px; }
+.about-tools h4 {
+  margin:0 0 10px;
+  font-size:11px;
   font-weight:700;
-  border-bottom:1px solid var(--lime);
-  transition:color .3s,border-color .3s,transform .3s;
-}
-
-.about-link:hover {
+  letter-spacing:2px;
+  text-transform:uppercase;
   color:var(--violet);
-  border-color:var(--violet);
-  transform:translateY(-3px);
 }
-
-/* ==============================
-   MON MATÉRIEL
-============================== */
-
-.gear-section {
-  padding-top:55px;
-  padding-bottom:70px;
-}
-
-.gear-section .section-heading {
-  margin-bottom:10px;
-}
-
-.backpack-experience {
-  text-align:center;
-}
-
-.backpack-instruction {
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:12px;
-  margin:10px auto 0;
-  padding:12px 22px;
-  border:1px solid rgba(215,255,56,.24);
-  border-radius:50px;
-  background:rgba(215,255,56,.035);
-  color:var(--text);
+.chips { display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:0 0 20px; padding:0; }
+.chips li {
+  padding:7px 14px;
+  border:1px solid var(--line);
+  border-radius:30px;
   font-size:13px;
-  font-weight:600;
-  letter-spacing:.1px;
-  transition:border-color .3s,color .3s;
+  background:rgba(255,255,255,.02);
 }
-
-.backpack-instruction:hover {
-  border-color:var(--lime);
-  color:var(--lime);
-}
-
-.instruction-dot {
-  width:9px;
-  height:9px;
-  flex-shrink:0;
-  border-radius:50%;
-  background:var(--lime);
-}
-
-.backpack-stage {
-  position:relative;
-  max-width:1100px;
-  height:600px;
-  margin:auto;
-  isolation:isolate;
-}
-
-.backpack-bag {
-  position:absolute;
-  z-index:5;
-  left:50%;
-  top:50%;
-  transform:translate(-50%,-50%);
-  width:310px;
-  height:390px;
-  border:0;
-  padding:0;
-  background:none;
-  cursor:pointer;
-  transition:transform .3s ease;
-}
-
-.backpack-bag:hover {
-  transform:translate(-50%,-50%) scale(1.045);
-}
-
-.backpack-bag img {
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  filter:
-    drop-shadow(2px 0 0 var(--violet))
-    drop-shadow(-2px 0 0 var(--violet))
-    drop-shadow(0 2px 0 var(--violet))
-    drop-shadow(0 -2px 0 var(--violet));
-  transition:opacity .25s ease;
-}
-
-.backpack-bag:hover img {
-  filter:
-    drop-shadow(3px 0 0 var(--lime))
-    drop-shadow(-3px 0 0 var(--lime))
-    drop-shadow(0 3px 0 var(--lime))
-    drop-shadow(0 -3px 0 var(--lime));
-}
-
-.bag-open {
-  opacity:0;
-}
-
-.backpack-stage.is-open .bag-open {
-  opacity:1;
-}
-
-.backpack-stage.is-open .bag-closed {
-  opacity:0;
-}
-
-.backpack-items {
-  position:absolute;
-  inset:0;
-  z-index:6;
-  pointer-events:none;
-}
-
-.backpack-object {
-  --x:0px;
-  --y:0px;
-  --rotation:0deg;
-  --delay:0ms;
-
-  position:absolute;
-  left:50%;
-  top:50%;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  width:150px;
-  height:150px;
-  padding:0;
-  border:0;
-  background:transparent;
-  box-shadow:none;
-  opacity:0;
-  visibility:hidden;
-  pointer-events:none;
-  cursor:pointer;
-  transform:
-    translate(-50%,-50%)
-    translate(0,35px)
-    scale(.15);
-  transition:
-    transform .55s cubic-bezier(.2,1,.25,1),
-    opacity .35s ease,
-    visibility 0s linear .55s;
-}
-
-.backpack-object img {
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  filter:
-    drop-shadow(2px 0 0 var(--lime))
-    drop-shadow(-2px 0 0 var(--lime))
-    drop-shadow(0 2px 0 var(--lime))
-    drop-shadow(0 -2px 0 var(--lime));
-}
-
-.backpack-object:nth-child(even) img {
-  filter:
-    drop-shadow(2px 0 0 var(--violet))
-    drop-shadow(-2px 0 0 var(--violet))
-    drop-shadow(0 2px 0 var(--violet))
-    drop-shadow(0 -2px 0 var(--violet));
-}
-
-.backpack-object:hover img {
-  filter:
-    drop-shadow(3px 0 0 var(--violet))
-    drop-shadow(-3px 0 0 var(--violet))
-    drop-shadow(0 3px 0 var(--violet))
-    drop-shadow(0 -3px 0 var(--violet));
-}
-
-.backpack-object[data-gear="iphone"] {
-  width:195px;
-  height:195px;
-}
-
-.backpack-object:nth-child(1) {
-  --x:-345px;
-  --y:-170px;
-  --rotation:-11deg;
-  --delay:40ms;
-}
-
-.backpack-object:nth-child(2) {
-  --x:-125px;
-  --y:-240px;
-  --rotation:-6deg;
-  --delay:90ms;
-}
-
-.backpack-object:nth-child(3) {
-  --x:125px;
-  --y:-240px;
-  --rotation:7deg;
-  --delay:140ms;
-}
-
-.backpack-object:nth-child(4) {
-  --x:345px;
-  --y:-170px;
-  --rotation:11deg;
-  --delay:190ms;
-}
-
-.backpack-object:nth-child(5) {
-  --x:-345px;
-  --y:135px;
-  --rotation:-6deg;
-  --delay:240ms;
-}
-
-.backpack-object:nth-child(6) {
-  --x:-125px;
-  --y:245px;
-  --rotation:-3deg;
-  --delay:290ms;
-}
-
-.backpack-object:nth-child(7) {
-  --x:125px;
-  --y:245px;
-  --rotation:3deg;
-  --delay:340ms;
-}
-
-.backpack-object:nth-child(8) {
-  --x:345px;
-  --y:135px;
-  --rotation:6deg;
-  --delay:390ms;
-}
-
-.backpack-stage.is-open .backpack-object {
-  opacity:1;
-  visibility:visible;
-  pointer-events:auto;
-  transform:
-    translate(-50%,-50%)
-    translate(var(--x),var(--y))
-    scale(1)
-    rotate(var(--rotation));
-  transition-delay:var(--delay),var(--delay),0ms;
-}
-
-.backpack-stage.is-open .backpack-object:hover {
-  transform:
-    translate(-50%,-50%)
-    translate(var(--x),var(--y))
-    scale(1.12)
-    rotate(var(--rotation));
-}
-
-.backpack-software {
-  width:155px;
-  height:115px;
-  gap:9px;
-}
-
-.software-logo {
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  width:62px;
-  height:62px;
-  flex-shrink:0;
-  border-radius:13px;
-  font-family:Montserrat,sans-serif;
-  font-size:21px;
-  font-weight:800;
-  border:2px solid rgba(255,255,255,.16);
-  transition:border-color .3s;
-}
-
-.backpack-software:hover .software-logo {
-  border-color:var(--lime);
-}
-
-.premiere-logo {
-  color:#9999FF;
-  background:#252052;
-}
-
-.resolve-logo {
-  color:#fff;
-  background:#353D55;
-  font-size:16px;
-}
-
-.indesign-logo {
-  color:#FF71A8;
-  background:#4B1831;
-}
-
-.insta-logo {
-  color:var(--lime);
-  background:#33383A;
-  font-size:15px;
-}
-
-.software-name {
-  display:block;
-  max-width:160px;
-  font-size:12px;
-  line-height:1.3;
-  font-weight:700;
-  color:var(--text);
-  text-align:center;
-  text-shadow:0 2px 8px rgba(0,0,0,.85);
-  transition:color .3s;
-}
-
-.backpack-software:hover .software-name {
-  color:var(--lime);
-}
+.about-gear { font-size:13px !important; }
 
 /* ==============================
    CONTACT
 ============================== */
 
-.site-footer {
-  padding:85px 12% 30px;
-  background:#17131E;
-}
+.site-footer { padding:90px var(--pad) 30px; background:var(--footer); border-top:1px solid var(--line); }
 
-.contact-title {
-  color:var(--lime);
-  margin-bottom:55px;
-}
-
-.contact-title span {
-  color:var(--violet);
-}
-
-.contact-intro {
-  margin-bottom:55px;
-}
-
-.contact-intro h3 {
+.contact-head h3 {
   font-family:Montserrat,sans-serif;
-  font-size:clamp(25px,3vw,42px);
+  font-size:clamp(24px,2.8vw,38px);
   letter-spacing:-1px;
-  margin:0 0 18px;
+  margin:0 0 14px;
 }
-
-.contact-intro h3 span {
-  color:var(--violet);
-}
-
-.contact-intro p {
-  max-width:570px;
-  color:var(--muted);
-  line-height:1.8;
-  font-size:15px;
-}
+.contact-head h3 span { color:var(--violet); }
+.contact-head p { max-width:560px; margin:0 0 40px; color:var(--muted); line-height:1.75; font-size:15px; }
 
 .contact-grid {
   display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:35px 60px;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px;
 }
 
 .contact-item {
   display:flex;
   align-items:center;
-  gap:20px;
-  padding:18px 20px;
+  gap:14px;
+  padding:18px;
   border:1px solid var(--line);
   border-radius:12px;
-  font-size:15px;
+  font-size:14px;
   overflow-wrap:anywhere;
   transition:transform .3s,border-color .3s,color .3s;
 }
-
-.contact-item:hover {
-  color:var(--lime);
-  border-color:var(--violet);
-  transform:translateY(-3px);
-}
-
+.contact-item:hover { color:var(--lime); border-color:var(--violet); transform:translateY(-3px); }
 .contact-item svg {
-  width:27px;
-  height:27px;
+  width:24px;
+  height:24px;
   flex-shrink:0;
   fill:none;
   stroke:var(--violet);
@@ -992,662 +471,20 @@ img { max-width:100%; display:block; }
   stroke-linejoin:round;
   transition:stroke .3s;
 }
-
-.contact-item:hover svg {
-  stroke:var(--lime);
-}
+.contact-item:hover svg { stroke:var(--lime); }
 
 .footer-bottom {
-  margin-top:85px;
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-top:70px;
   padding-top:22px;
   border-top:1px solid var(--line);
   color:var(--muted);
-  font-size:10px;
+  font-size:12px;
 }
-
-/* ==============================
-   TABLETTES
-============================== */
-
-@media(max-width:1000px) {
-
-  .portfolio-section,
-  .site-footer {
-    padding-left:8%;
-    padding-right:8%;
-  }
-
-  .trust-grid {
-    height:340px;
-  }
-
-  .trust-card {
-    top:45px;
-    width:170px;
-    height:260px;
-  }
-
-  .trust-card img {
-    width:145px;
-    height:145px;
-  }
-
-  .about-layout {
-    grid-template-columns:230px minmax(0,1fr);
-    gap:30px;
-  }
-
-  .journalism-section,
-  .social-section {
-    padding-left:4%;
-    padding-right:4%;
-  }
-
-  .orbit-scene {
-    height:660px;
-  }
-
-  .orbit-card.vertical {
-    --card-width:180px;
-  }
-
-  .orbit-card.horizontal {
-    --card-width:300px;
-  }
-
-  .orbit-center {
-    width:140px;
-    height:140px;
-  }
-
-  .backpack-stage {
-    height:530px;
-  }
-
-  .backpack-bag {
-    width:245px;
-    height:315px;
-  }
-
-  .backpack-object {
-    width:120px;
-    height:120px;
-  }
-
-  .backpack-object[data-gear="iphone"] {
-    width:160px;
-    height:160px;
-  }
-
-  .backpack-software {
-    width:135px;
-    height:105px;
-  }
-
-  .backpack-object:nth-child(1) { --x:-235px;--y:-155px; }
-  .backpack-object:nth-child(2) { --x:-85px;--y:-210px; }
-  .backpack-object:nth-child(3) { --x:85px;--y:-210px; }
-  .backpack-object:nth-child(4) { --x:235px;--y:-155px; }
-  .backpack-object:nth-child(5) { --x:-235px;--y:120px; }
-  .backpack-object:nth-child(6) { --x:-85px;--y:215px; }
-  .backpack-object:nth-child(7) { --x:85px;--y:215px; }
-  .backpack-object:nth-child(8) { --x:235px;--y:120px; }
-}
-
-/* =========================================
-   NOUVELLE VERSION MOBILE
-   ORDINATEUR INCHANGÉ
-========================================= */
-
-@media(max-width:700px) {
-
-  /* ESPACEMENT GÉNÉRAL */
-
-  .portfolio-section {
-    padding:80px 0;
-  }
-
-  .section-heading {
-    margin:0 0 30px;
-    padding:0 6%;
-  }
-
-  .section-heading h2,
-  .contact-title {
-    font-size:clamp(30px,8vw,43px);
-    letter-spacing:-1.4px;
-    line-height:1.16;
-  }
-
-  /* ACCUEIL GRAND FORMAT */
-
-  .hero {
-    min-height:83svh;
-    padding:85px 6% 110px;
-    text-align:left;
-    justify-content:flex-start;
-    align-items:center;
-  }
-
-  .hero-content {
-    width:100%;
-  }
-
-  .hero h1 {
-    display:flex;
-    flex-direction:column;
-    align-items:flex-start;
-    gap:3px;
-    font-size:clamp(37px,10vw,70px);
-    line-height:1.04;
-    letter-spacing:-2.5px;
-    white-space:normal;
-  }
-
-  .hero-firstname,
-  .hero-lastname {
-    display:block;
-  }
-
-  .hero-lastname {
-    font-size:clamp(35px,9.3vw,65px);
-    overflow-wrap:anywhere;
-  }
-
-  .hero h2 {
-    margin-top:25px;
-    font-size:clamp(17px,4.4vw,22px);
-    line-height:1.5;
-    color:var(--text);
-  }
-
-  .scroll-indicator {
-    bottom:40px;
-    font-size:10px;
-  }
-
-  /* COLLABORATIONS :
-     CARROUSEL HORIZONTAL TACTILE */
-
-  .trust-section {
-    padding-bottom:75px;
-  }
-
-  .trust-grid {
-    position:relative;
-    display:flex;
-    align-items:flex-start;
-    gap:22px;
-    height:auto;
-    min-height:260px;
-    overflow-x:auto;
-    overflow-y:hidden;
-    padding:20px 6% 30px;
-    perspective:none;
-    scroll-snap-type:x mandatory;
-    scrollbar-width:none;
-    -webkit-overflow-scrolling:touch;
-    touch-action:pan-x;
-  }
-
-  .trust-grid::-webkit-scrollbar {
-    display:none;
-  }
-
-  .trust-card {
-    position:relative;
-    top:auto;
-    left:auto;
-    flex:0 0 175px;
-    width:175px;
-    height:auto;
-    min-height:225px;
-    gap:12px;
-    opacity:1 !important;
-    filter:none !important;
-    transform:none !important;
-    pointer-events:auto !important;
-    scroll-snap-align:center;
-    z-index:auto !important;
-    will-change:auto;
-  }
-
-  .trust-card img {
-    width:165px;
-    height:165px;
-    border:3px solid rgba(214,90,255,.3);
-  }
-
-  .trust-card span {
-    font-size:15px;
-    line-height:1.35;
-  }
-
-  .follower-count {
-    font-size:12px;
-  }
-
-  /* JOURNALISME ET RÉSEAUX SOCIAUX :
-     FIN DES PETITES ORBITES SUR MOBILE */
-
-  .journalism-section,
-  .social-section {
-    padding:80px 0;
-    overflow:hidden;
-  }
-
-  .journalism-section .section-heading,
-  .social-section .section-heading {
-    padding:0 6%;
-    margin-bottom:25px;
-  }
-
-  .orbit-scene {
-    position:relative;
-    width:100%;
-    height:auto;
-    min-height:0;
-    overflow:visible;
-    background:none;
-  }
-
-  .orbit-decoration,
-  .orbit-path,
-  .orbit-center {
-    display:none;
-  }
-
-  .orbit-ring {
-    position:relative;
-    inset:auto;
-    display:flex;
-    align-items:flex-start;
-    gap:18px;
-    width:100%;
-    height:auto;
-    overflow-x:auto;
-    overflow-y:hidden;
-    padding:12px 6% 30px;
-    cursor:auto;
-    touch-action:pan-x;
-    user-select:auto;
-    -webkit-user-select:auto;
-    scroll-snap-type:x mandatory;
-    scrollbar-width:none;
-    -webkit-overflow-scrolling:touch;
-    overscroll-behavior-x:contain;
-  }
-
-  .orbit-ring::-webkit-scrollbar {
-    display:none;
-  }
-
-  .orbit-ring.is-dragging {
-    cursor:auto;
-  }
-
-  .orbit-card,
-  .orbit-card.vertical,
-  .orbit-card.horizontal {
-    position:relative;
-    left:auto;
-    top:auto;
-    flex-shrink:0;
-    z-index:auto !important;
-    opacity:1 !important;
-    filter:none !important;
-    transform:none !important;
-    pointer-events:auto !important;
-    will-change:auto;
-    scroll-snap-align:center;
-  }
-
-  .orbit-card.vertical {
-    width:min(70vw,290px);
-  }
-
-  .orbit-card.horizontal {
-    width:min(88vw,420px);
-  }
-
-  .orbit-card .video-frame {
-    border-radius:18px;
-    border:2px solid rgba(214,90,255,.45);
-    box-shadow:0 14px 35px rgba(0,0,0,.35);
-  }
-
-  .orbit-card.vertical .video-frame {
-    aspect-ratio:9/16;
-  }
-
-  .orbit-card.horizontal .video-frame {
-    aspect-ratio:16/9;
-  }
-
-  .orbit-card.is-front:hover .video-frame,
-  .orbit-card.is-front:focus-within .video-frame {
-    transform:none;
-  }
-
-  .orbit-card iframe {
-    pointer-events:auto;
-  }
-
-  .video-caption {
-    padding:15px 4px 0;
-    text-align:left;
-  }
-
-  .video-caption h3 {
-    font-size:15px;
-    line-height:1.45;
-  }
-
-  .video-caption p {
-    font-size:13px;
-    margin-top:7px;
-  }
-
-  /* PERSONNEL :
-     VIDÉO PRINCIPALE PRESQUE PLEINE LARGEUR */
-
-  .personal-gallery {
-    gap:16px;
-    padding:12px 6% 35px;
-    scroll-snap-type:x mandatory;
-    scrollbar-width:none;
-    -webkit-overflow-scrolling:touch;
-  }
-
-  .personal-gallery::-webkit-scrollbar {
-    display:none;
-  }
-
-  .personal-gallery .video-card {
-    flex:0 0 86vw;
-    max-width:430px;
-    scroll-snap-align:center;
-  }
-
-  .personal-gallery .video-frame {
-    border-radius:18px;
-  }
-
-  .personal-gallery .video-caption {
-    padding-top:16px;
-  }
-
-  .personal-gallery .video-caption h3 {
-    font-size:16px;
-  }
-
-  .personal-gallery .video-caption p {
-    font-size:13px;
-  }
-
-  /* À PROPOS :
-     GRANDE PHOTO ET TEXTE AÉRÉ */
-
-  .about-section {
-    padding:80px 6%;
-  }
-
-  .about-section .section-heading {
-    padding:0;
-  }
-
-  .about-layout {
-    grid-template-columns:1fr;
-    gap:35px;
-  }
-
-  .about-photo {
-    width:100%;
-    max-width:390px;
-    margin:0 auto;
-    border-radius:20px;
-  }
-
-  .about-content h3 {
-    font-size:clamp(29px,7.5vw,40px);
-    line-height:1.25;
-    margin-bottom:22px;
-  }
-
-  .about-content p {
-    font-size:16px;
-    line-height:1.85;
-    margin-bottom:18px;
-  }
-
-  .about-link {
-    font-size:16px;
-    margin-top:20px;
-  }
-
-  /* MATÉRIEL :
-     SAC PUIS GRILLE D'OBJETS */
-
-  .gear-section {
-    padding:75px 6%;
-  }
-
-  .gear-section .section-heading {
-    padding:0;
-    margin-bottom:25px;
-  }
-
-  .backpack-instruction {
-    max-width:100%;
-    padding:13px 18px;
-    font-size:13px;
-    line-height:1.5;
-  }
-
-  .backpack-stage {
-    height:auto;
-    min-height:330px;
-    padding-top:320px;
-  }
-
-  .backpack-bag {
-    top:160px;
-    width:250px;
-    height:310px;
-  }
-
-  .backpack-items {
-    position:relative;
-    inset:auto;
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:16px;
-    padding:15px 0 0;
-  }
-
-  .backpack-object,
-  .backpack-object[data-gear="iphone"],
-  .backpack-software {
-    position:relative;
-    top:auto;
-    left:auto;
-    width:100%;
-    height:160px;
-    padding:12px;
-    border:1px solid rgba(214,90,255,.25);
-    border-radius:16px;
-    background:rgba(255,255,255,.025);
-    transform:translateY(-30px) scale(.8);
-  }
-
-  .backpack-object img {
-    width:100%;
-    height:100%;
-    max-height:140px;
-    object-fit:contain;
-  }
-
-  .backpack-object[data-gear="iphone"] img {
-    max-height:145px;
-  }
-
-  .backpack-stage.is-open .backpack-object {
-    transform:translateY(0) scale(1);
-  }
-
-  .backpack-stage.is-open .backpack-object:hover {
-    transform:translateY(-4px) scale(1.03);
-  }
-
-  .backpack-stage:not(.is-open) .backpack-items {
-    display:none;
-  }
-
-  .backpack-stage:not(.is-open) {
-    min-height:330px;
-  }
-
-  .backpack-software {
-    justify-content:center;
-    gap:12px;
-  }
-
-  .software-logo {
-    width:68px;
-    height:68px;
-  }
-
-  .software-name {
-    font-size:12px;
-  }
-
-  /* CONTACT :
-     GRANDS BOUTONS FACILES À TOUCHER */
-
-  .site-footer {
-    padding:85px 6% 30px;
-  }
-
-  .contact-title {
-    margin-bottom:40px;
-  }
-
-  .contact-intro {
-    margin-bottom:35px;
-  }
-
-  .contact-intro h3 {
-    font-size:clamp(28px,7vw,38px);
-    line-height:1.25;
-  }
-
-  .contact-intro p {
-    font-size:16px;
-    line-height:1.8;
-  }
-
-  .contact-grid {
-    grid-template-columns:1fr;
-    gap:15px;
-  }
-
-  .contact-item {
-    min-height:72px;
-    gap:18px;
-    padding:20px;
-    font-size:15px;
-    border-radius:15px;
-  }
-
-  .contact-item svg {
-    width:28px;
-    height:28px;
-  }
-
-  .footer-bottom {
-    margin-top:65px;
-    padding-top:25px;
-    font-size:12px;
-  }
-}
-
-/* ==============================
-   TRÈS PETITS TÉLÉPHONES
-============================== */
-
-@media(max-width:360px) {
-
-  .hero h1 {
-    font-size:36px;
-  }
-
-  .hero-lastname {
-    font-size:34px;
-  }
-
-  .section-heading h2,
-  .contact-title {
-    font-size:29px;
-  }
-
-  .trust-card {
-    flex-basis:155px;
-    width:155px;
-  }
-
-  .trust-card img {
-    width:145px;
-    height:145px;
-  }
-
-  .orbit-card.vertical {
-    width:74vw;
-  }
-
-  .orbit-card.horizontal {
-    width:88vw;
-  }
-
-  .backpack-items {
-    gap:10px;
-  }
-
-  .contact-item {
-    padding:16px;
-    font-size:13px;
-  }
-}
-
-/* ==============================
-   ACCESSIBILITÉ
-============================== */
-
-@media(prefers-reduced-motion:reduce) {
-
-  html {
-    scroll-behavior:auto;
-  }
-
-  .scroll-arrow {
-    animation:none;
-  }
-
-  .backpack-object {
-    transition-duration:.01ms !important;
-  }
-}
-
-/* ==============================
-   MENTIONS LÉGALES ET CONFIDENTIALITÉ
-============================== */
-
-.legal-links {
-  display:flex;
-  gap:20px;
-  flex-wrap:wrap;
-  margin-top:16px;
-}
-
+.legal-links { display:flex; gap:20px; flex-wrap:wrap; }
 .legal-links button {
   background:none;
   border:0;
@@ -1658,10 +495,11 @@ img { max-width:100%; display:block; }
   text-decoration:underline;
   text-underline-offset:4px;
 }
+.legal-links button:hover { color:var(--lime); }
 
-.legal-links button:hover {
-  color:var(--lime);
-}
+/* ==============================
+   FENÊTRES LÉGALES
+============================== */
 
 .legal-dialog {
   width:min(720px,calc(100vw - 28px));
@@ -1672,1466 +510,562 @@ img { max-width:100%; display:block; }
   background:var(--panel);
   color:var(--text);
 }
-
-.legal-dialog::backdrop {
-  background:rgba(0,0,0,.8);
-}
-
-.legal-dialog-content {
-  padding:32px;
-  max-height:85vh;
-  overflow-y:auto;
-  line-height:1.75;
-}
-
-.legal-dialog h2 {
-  color:var(--lime);
-  margin:0 0 20px;
-  font-family:Montserrat,sans-serif;
-}
-
-.legal-dialog h3 {
-  color:var(--violet);
-  margin:22px 0 8px;
-}
-
-.legal-dialog p,
-.legal-dialog li {
-  color:var(--muted);
-  font-size:14px;
-}
-
-.legal-dialog a {
-  color:var(--lime);
-  text-decoration:underline;
-}
-
+.legal-dialog::backdrop { background:rgba(0,0,0,.8); }
+.legal-dialog-content { padding:32px; max-height:85vh; overflow-y:auto; line-height:1.75; }
+.legal-dialog h2 { color:var(--lime); margin:0 0 20px; font-family:Montserrat,sans-serif; }
+.legal-dialog h3 { color:var(--violet); margin:22px 0 8px; font-size:16px; }
+.legal-dialog p { color:var(--muted); font-size:14px; margin:0 0 10px; }
+.legal-dialog a { color:var(--lime); text-decoration:underline; }
 .legal-close {
   float:right;
+  width:38px;
+  height:38px;
   background:var(--bg);
   color:var(--text);
   border:1px solid var(--line);
   border-radius:50%;
-  width:38px;
-  height:38px;
   cursor:pointer;
   font-size:23px;
+  line-height:1;
 }
 
+/* ==============================
+   TABLETTES
+============================== */
+
+@media (max-width:1000px) {
+  .hero .container { grid-template-columns:1fr; gap:45px; }
+  .hero h1 { font-size:clamp(40px,9vw,72px); }
+  .refs-list { grid-template-columns:repeat(4,minmax(0,1fr)); row-gap:28px; }
+  .work-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .all-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .contact-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
+/* ==============================
+   MOBILES
+============================== */
+
+@media (max-width:700px) {
+  .topbar nav a:not(.btn) { display:none; }
+  .hero { padding:45px var(--pad) 60px; }
+  .hero h1 { letter-spacing:-2px; }
+  .hero-actions .btn { flex:1 1 auto; justify-content:center; }
+  .hero-video-caption { flex-direction:column; gap:4px; }
+  .section { padding:70px var(--pad); }
+  .refs-list {
+    display:flex;
+    overflow-x:auto;
+    gap:20px;
+    padding-bottom:10px;
+    scroll-snap-type:x mandatory;
+    scrollbar-width:none;
+  }
+  .refs-list::-webkit-scrollbar { display:none; }
+  .refs-list li { flex:0 0 100px; scroll-snap-align:start; }
+  .ref img { width:76px; height:76px; }
+  .work-grid { grid-template-columns:1fr; gap:36px; }
+  .all-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px 14px; }
+  .about { grid-template-columns:1fr; gap:30px; }
+  .about-photo { max-width:300px; }
+  .contact-grid { grid-template-columns:1fr; }
+  .contact-item { min-height:64px; font-size:15px; }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  *, *::before, *::after { animation:none !important; transition-duration:.01ms !important; }
+}
 </style>
 </head>
 
 <body>
+
+<!-- ==============================
+     BARRE DU HAUT
+============================== -->
+
+<header class="topbar">
+  <a class="topbar-name" href="#accueil">Mathis Slezakowa<span>.</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="#travaux">Travaux</a>
+    <a href="#apropos">À propos</a>
+    <a class="btn btn-primary btn-small" href="#contact">Me contacter</a>
+  </nav>
+</header>
+
 <main>
 
 <!-- ==============================
      ACCUEIL
+     Quand la bande démo sera prête, remplacez
+     l'identifiant JgkT6Ip56s4 par celui de la bande démo,
+     et la légende par « Bande démo 2026 ».
 ============================== -->
 
 <section class="hero" id="accueil">
-  <div class="hero-content">
-    <h1>
-      <span class="hero-firstname">MATHIS</span>
-      <span class="hero-lastname">SLEZAKOWA<span class="hero-dot">.</span></span>
-    </h1>
-    <h2>Journaliste &amp; Monteur vidéo.</h2>
-  </div>
+  <div class="container">
 
-  <a class="scroll-indicator" href="#confiance">
-    <span>SCROLL POUR DÉCOUVRIR</span>
-    <span class="scroll-arrow">↓</span>
-  </a>
+    <div class="hero-text">
+      <h1>
+        <span class="hero-firstname">MATHIS</span>
+        <span class="hero-lastname">SLEZAKOWA<span class="hero-dot">.</span></span>
+      </h1>
+      <p class="hero-role">Journaliste et monteur vidéo.</p>
+      <p class="hero-pitch">Montage pour YouTube et les réseaux sociaux, reportage, publicité. Un travail de rythme et de narration, pour des vidéos qu'on regarde jusqu'au bout.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#travaux">Voir mes travaux</a>
+        <a class="btn btn-ghost" href="#contact">Me contacter</a>
+      </div>
+    </div>
+
+    <div class="hero-video">
+      <div class="video-frame">
+        <button class="video-play" type="button" data-youtube="JgkT6Ip56s4" aria-label="Lire la vidéo : 3 jours enfermé dans un lieu hanté, Le Grand JD">
+          <img src="https://i.ytimg.com/vi/JgkT6Ip56s4/hqdefault.jpg" alt="">
+        </button>
+      </div>
+      <div class="hero-video-caption">
+        <span><strong>3 jours enfermé dans un lieu hanté</strong></span>
+        <span>Le Grand JD · YouTube · Montage</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==============================
+     RÉFÉRENCES
+============================== -->
+
+<section class="section section-alt refs" id="confiance" aria-labelledby="refs-title">
+  <div class="container">
+    <div class="refs-head">
+      <h2 id="refs-title">Ils m'ont fait confiance<span>.</span></h2>
+      <p>Près de <strong>4,5 millions</strong> d'abonnés cumulés</p>
+    </div>
+
+    <ul class="refs-list">
+      <li><a class="ref" href="https://www.youtube.com/@legrandjd" target="_blank" rel="noopener noreferrer">
+        <img src="https://unavatar.io/youtube/legrandjd" alt="" loading="lazy">
+        <span class="ref-name">Le Grand JD</span>
+        <span class="ref-count">YouTube · 4,2 M</span>
+      </a></li>
+
+      <li><a class="ref" href="https://www.tiktok.com/@passed.off" target="_blank" rel="noopener noreferrer">
+        <img src="https://unavatar.io/tiktok/passed.off" alt="" loading="lazy">
+        <span class="ref-name">Passe D</span>
+        <span class="ref-count">TikTok · 120 k</span>
+      </a></li>
+
+      <!-- À vérifier : le nom affiché (lucileoululu) diffère de l'identifiant du lien (luludrawww) -->
+      <li><a class="ref" href="https://www.youtube.com/@luludrawww" target="_blank" rel="noopener noreferrer">
+        <img src="https://unavatar.io/youtube/luludrawww" alt="" loading="lazy">
+        <span class="ref-name">lucileoululu</span>
+        <span class="ref-count">YouTube · 71 k</span>
+      </a></li>
+
+      <li><a class="ref" href="https://www.instagram.com/le.gout.du.nord/" target="_blank" rel="noopener noreferrer">
+        <img src="images/gout-du-nord.png" alt="" loading="lazy">
+        <span class="ref-name">Goût du Nord</span>
+        <span class="ref-count">Instagram · 37 k</span>
+      </a></li>
+
+      <li><a class="ref" href="https://www.instagram.com/passions_nord/" target="_blank" rel="noopener noreferrer">
+        <img src="images/passions-nord.png" alt="" loading="lazy">
+        <span class="ref-name">Passion Nord</span>
+        <span class="ref-count">Instagram · 32 k</span>
+      </a></li>
+
+      <li><a class="ref" href="https://www.instagram.com/nord_sport360/" target="_blank" rel="noopener noreferrer">
+        <img src="images/nord-sports-360.png" alt="" loading="lazy">
+        <span class="ref-name">Nord Sports 360</span>
+        <span class="ref-count">Instagram · 6 k</span>
+      </a></li>
+
+      <li><a class="ref" href="https://www.instagram.com/made.innord59/" target="_blank" rel="noopener noreferrer">
+        <img src="images/made-in-nord.png" alt="" loading="lazy">
+        <span class="ref-name">Made in Nord</span>
+        <span class="ref-count">Instagram · 4 k</span>
+      </a></li>
+    </ul>
+  </div>
 </section>
 
 <!-- ==============================
-     ILS M'ONT FAIT CONFIANCE
+     SÉLECTION
+     Les textes entre crochets sont à compléter.
 ============================== -->
 
-<section class="portfolio-section trust-section" id="confiance">
-  <div class="section-heading">
-    <h2>Ils m'ont fait confiance<span>.</span></h2>
-  </div>
+<section class="section" id="travaux" aria-labelledby="travaux-title">
+  <div class="container">
+    <h2 class="section-title title-violet" id="travaux-title">Sélection<span>.</span></h2>
+    <p class="section-lead">Six travaux choisis parmi le reportage, les réseaux sociaux et la publicité.</p>
 
-  <div class="trust-grid">
+    <div class="work-grid">
 
-    <a class="trust-card"
-       href="https://www.youtube.com/@legrandjd"
-       target="_blank"
-       rel="noopener noreferrer">
-      <img src="https://unavatar.io/youtube/legrandjd"
-           alt="Le Grand JD">
-      <span>Le Grand JD</span>
-      <small class="follower-count">4,2 M abonnés</small>
-    </a>
+      <article class="work-card">
+        <div class="video-frame">
+          <button class="video-play" type="button" data-youtube="pazyrgRDhc4" aria-label="Lire la vidéo : reportage">
+            <img src="https://i.ytimg.com/vi/pazyrgRDhc4/hqdefault.jpg" alt="" loading="lazy">
+          </button>
+        </div>
+        <span class="tag tag-journalisme">Journalisme</span>
+        <h3>[Titre du reportage]</h3>
+        <p class="work-meta">[Média] · [Tournage, montage…] · [Année]</p>
+      </article>
 
-    <a class="trust-card"
-       href="https://www.tiktok.com/@passed.off"
-       target="_blank"
-       rel="noopener noreferrer">
-      <img src="https://unavatar.io/tiktok/passed.off"
-           alt="Passe D">
-      <span>Passe D</span>
-      <small class="follower-count">120 k abonnés</small>
-    </a>
+      <article class="work-card">
+        <div class="video-frame">
+          <button class="video-play" type="button" data-youtube="N9_-EJleCHM" aria-label="Lire la vidéo : reportage">
+            <img src="https://i.ytimg.com/vi/N9_-EJleCHM/hqdefault.jpg" alt="" loading="lazy">
+          </button>
+        </div>
+        <span class="tag tag-journalisme">Journalisme</span>
+        <h3>[Titre du reportage]</h3>
+        <p class="work-meta">[Média] · [Tournage, montage…] · [Année]</p>
+      </article>
 
-    <a class="trust-card"
-       href="https://www.youtube.com/@luludrawww"
-       target="_blank"
-       rel="noopener noreferrer">
-      <img src="https://unavatar.io/youtube/luludrawww"
-           alt="Lucile">
-      <span>lucileoululu</span>
-      <small class="follower-count">71 k abonnés</small>
-    </a>
+      <article class="work-card">
+        <div class="video-frame">
+          <button class="video-play" type="button" data-youtube="dROplpeWwsg" aria-label="Lire la vidéo : Les friches dans le Nord">
+            <img src="https://i.ytimg.com/vi/dROplpeWwsg/hqdefault.jpg" alt="" loading="lazy">
+          </button>
+        </div>
+        <span class="tag tag-journalisme">Reportage</span>
+        <h3>Les friches dans le Nord</h3>
+        <p class="work-meta">Projet d'école · 2025</p>
+      </article>
 
-    <a class="trust-card"
-       href="https://www.instagram.com/passions_nord/"
-       target="_blank"
-       rel="noopener noreferrer">
-      <img src="images/passions-nord.png"
-           alt="Passion Nord">
-      <span>Passion Nord</span>
-      <small class="follower-count">32 k abonnés</small>
-    </a>
+      <article class="work-card">
+        <div class="video-frame">
+          <button class="video-play" type="button" data-youtube="S0noLqQAlcY" aria-label="Lire la vidéo : Vlog, montage de lit et emballage de commandes">
+            <img src="https://i.ytimg.com/vi/S0noLqQAlcY/hqdefault.jpg" alt="" loading="lazy">
+          </button>
+        </div>
+        <span class="tag tag-reseaux">Réseaux sociaux</span>
+        <h3>Vlog ! Montage de lit et emballage de commandes</h3>
+        <p class="work-meta">lucileoululu · YouTube · Montage</p>
+      </article>
 
-    <a class="trust-card"
-       href="https://www.instagram.com/le.gout.du.nord/"
-       target="_blank"
-       rel="noopener noreferrer">
-      <img src="images/gout-du-nord.png"
-           alt="Goût du Nord">
-      <span>Goût du Nord</span>
-      <small class="follower-count">37 k abonnés</small>
-    </a>
+      <article class="work-card">
+        <div class="video-frame">
+          <button class="video-play" type="button" data-youtube="jDSoVvFHbdE" aria-label="Lire la vidéo : Espace Mental, publicité">
+            <img src="https://i.ytimg.com/vi/jDSoVvFHbdE/hqdefault.jpg" alt="" loading="lazy">
+          </button>
+        </div>
+        <span class="tag tag-pub">Publicité</span>
+        <h3>Espace Mental</h3>
+        <p class="work-meta">Publicité · 2026</p>
+      </article>
 
-    <a class="trust-card"
-       href="https://www.instagram.com/nord_sport360/"
-       target="_blank"
-       rel="noopener noreferrer">
-      <img src="images/nord-sports-360.png"
-           alt="Nord Sports 360">
-      <span>Nord Sports 360</span>
-      <small class="follower-count">6 k abonnés</small>
-    </a>
+      <article class="work-card">
+        <div class="video-frame">
+          <button class="video-play" type="button" data-youtube="l8-5jt7wCcg" aria-label="Lire la vidéo : Flora Loop, publicité">
+            <img src="https://i.ytimg.com/vi/l8-5jt7wCcg/hqdefault.jpg" alt="" loading="lazy">
+          </button>
+        </div>
+        <span class="tag tag-pub">Publicité</span>
+        <h3>Flora Loop</h3>
+        <p class="work-meta">Publicité, projet d'école · 2025</p>
+      </article>
 
-    <a class="trust-card"
-       href="https://www.instagram.com/made.innord59/"
-       target="_blank"
-       rel="noopener noreferrer">
-      <img src="images/made-in-nord.png"
-           alt="Made in Nord">
-      <span>Made in Nord</span>
-      <small class="follower-count">4 k abonnés</small>
-    </a>
-
-  </div>
-</section>
-
-<!-- JOURNALISME -->
-<section class="portfolio-section journalism-section" id="journalisme">
-  <div class="section-heading">
-    <h2>Journalisme<span>.</span></h2>
-  </div>
-
-  <div class="orbit-scene">
-    <div class="orbit-decoration" aria-hidden="true">
-      <span class="star"></span>
-      <span class="star"></span>
-      <span class="star"></span>
-      <span class="star"></span>
-      <span class="star"></span>
-      <span class="star"></span>
     </div>
 
-    <div class="orbit-path" aria-hidden="true"></div>
-    <div class="orbit-center" aria-hidden="true"></div>
+    <!-- ==============================
+         TOUS LES PROJETS (REPLIÉS)
+    ============================== -->
 
-    <div class="orbit-ring" id="journalism-ring" aria-label="Vidéos de journalisme">
-      <article class="orbit-card vertical">
-        <div class="video-frame">
-          <iframe src="https://www.youtube.com/embed/s1HxelFsgwI" title="Reportage Short 1" loading="lazy" allowfullscreen></iframe>
-        </div>
-      </article>
+    <details class="all-projects">
+      <summary>Voir tous les projets</summary>
 
-      <article class="orbit-card vertical">
-        <div class="video-frame">
-          <iframe src="https://www.youtube.com/embed/aQbkl7vN6u8" title="Reportage Short 2" loading="lazy" allowfullscreen></iframe>
-        </div>
-      </article>
+      <div class="all-grid">
 
-      <article class="orbit-card vertical">
-        <div class="video-frame">
-          <iframe src="https://www.youtube.com/embed/kAV8g8o1iic" title="Reportage Short 3" loading="lazy" allowfullscreen></iframe>
-        </div>
-      </article>
+        <h3 class="all-group-title">Reportages courts</h3>
 
-      <article class="orbit-card vertical">
-        <div class="video-frame">
-          <iframe src="https://www.youtube.com/embed/XP44B0WhQHQ" title="Reportage Short 4" loading="lazy" allowfullscreen></iframe>
-        </div>
-      </article>
+        <article class="work-card">
+          <div class="video-frame">
+            <button class="video-play" type="button" data-youtube="s1HxelFsgwI" aria-label="Lire la vidéo : reportage court">
+              <img src="https://i.ytimg.com/vi/s1HxelFsgwI/hqdefault.jpg" alt="" loading="lazy">
+            </button>
+          </div>
+          <h3>[Titre]</h3>
+          <p class="work-meta">[Média] · [Année]</p>
+        </article>
 
-      <article class="orbit-card horizontal">
-        <div class="video-frame">
-          <iframe src="https://www.youtube.com/embed/pazyrgRDhc4" title="Reportage YouTube 1" loading="lazy" allowfullscreen></iframe>
-        </div>
-      </article>
+        <article class="work-card">
+          <div class="video-frame">
+            <button class="video-play" type="button" data-youtube="aQbkl7vN6u8" aria-label="Lire la vidéo : reportage court">
+              <img src="https://i.ytimg.com/vi/aQbkl7vN6u8/hqdefault.jpg" alt="" loading="lazy">
+            </button>
+          </div>
+          <h3>[Titre]</h3>
+          <p class="work-meta">[Média] · [Année]</p>
+        </article>
 
-      <article class="orbit-card horizontal">
-        <div class="video-frame">
-          <iframe src="https://www.youtube.com/embed/N9_-EJleCHM" title="Reportage YouTube 2" loading="lazy" allowfullscreen></iframe>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
+        <article class="work-card">
+          <div class="video-frame">
+            <button class="video-play" type="button" data-youtube="kAV8g8o1iic" aria-label="Lire la vidéo : reportage court">
+              <img src="https://i.ytimg.com/vi/kAV8g8o1iic/hqdefault.jpg" alt="" loading="lazy">
+            </button>
+          </div>
+          <h3>[Titre]</h3>
+          <p class="work-meta">[Média] · [Année]</p>
+        </article>
 
-<!-- RÉSEAUX SOCIAUX -->
-<section class="portfolio-section social-section" id="reseaux">
-  <div class="section-heading">
-    <h2>Réseaux sociaux<span>.</span></h2>
-  </div>
+        <article class="work-card">
+          <div class="video-frame">
+            <button class="video-play" type="button" data-youtube="XP44B0WhQHQ" aria-label="Lire la vidéo : reportage court">
+              <img src="https://i.ytimg.com/vi/XP44B0WhQHQ/hqdefault.jpg" alt="" loading="lazy">
+            </button>
+          </div>
+          <h3>[Titre]</h3>
+          <p class="work-meta">[Média] · [Année]</p>
+        </article>
 
-  <div class="orbit-scene">
-    <div class="orbit-decoration" aria-hidden="true">
-      <span class="star"></span>
-      <span class="star"></span>
-      <span class="star"></span>
-      <span class="star"></span>
-      <span class="star"></span>
-      <span class="star"></span>
-    </div>
+        <h3 class="all-group-title">Réseaux sociaux</h3>
 
-    <div class="orbit-path" aria-hidden="true"></div>
-    <div class="orbit-center" aria-hidden="true"></div>
-
-    <div class="orbit-ring" id="social-ring" aria-label="Vidéos pour les réseaux sociaux">
-      <article class="orbit-card horizontal">
-        <div class="video-frame">
-          <iframe src="https://www.youtube.com/embed/JgkT6Ip56s4" title="Le Grand JD" loading="lazy" allowfullscreen></iframe>
-        </div>
-        <div class="video-caption">
-          <h3>3 jours enfermé dans un lieu hanté</h3>
-          <p>Le Grand JD · YouTube</p>
-        </div>
-      </article>
-
-      <article class="orbit-card horizontal">
-        <div class="video-frame">
-          <iframe src="https://www.youtube.com/embed/S0noLqQAlcY" title="Vlog lucileoululu" loading="lazy" allowfullscreen></iframe>
-        </div>
-        <div class="video-caption">
-          <h3>Vlog ! Montage de lit et emballage de commandes</h3>
-          <p>lucileoululu · YouTube</p>
-        </div>
-      </article>
-
-      <article class="orbit-card vertical">
-        <div class="video-frame">
-          <iframe src="https://www.tiktok.com/player/v1/7508349375534451990?controls=1" title="Passe D TikTok 1" loading="lazy" allowfullscreen></iframe>
-        </div>
-        <div class="video-caption">
+        <article class="work-card">
+          <div class="video-frame">
+            <button class="video-play is-placeholder" type="button" data-tiktok="7508349375534451990" aria-label="Lire la vidéo TikTok de Passe D">
+              TikTok
+            </button>
+          </div>
           <h3>Passe D</h3>
-          <p>TikTok</p>
-        </div>
-      </article>
+          <p class="work-meta">TikTok · Montage</p>
+        </article>
 
-      <article class="orbit-card vertical">
-        <div class="video-frame">
-          <iframe src="https://www.tiktok.com/player/v1/7518007860157025538?controls=1" title="Passe D TikTok 2" loading="lazy" allowfullscreen></iframe>
-        </div>
-        <div class="video-caption">
+        <article class="work-card">
+          <div class="video-frame">
+            <button class="video-play is-placeholder" type="button" data-tiktok="7518007860157025538" aria-label="Lire la vidéo TikTok de Passe D">
+              TikTok
+            </button>
+          </div>
           <h3>Passe D</h3>
-          <p>TikTok</p>
+          <p class="work-meta">TikTok · Montage</p>
+        </article>
+
+        <h3 class="all-group-title">Projets personnels</h3>
+
+        <article class="work-card">
+          <div class="video-frame">
+            <button class="video-play" type="button" data-youtube="pC-N1CB_mYc" aria-label="Lire la vidéo : Camp Pioks, Křimice">
+              <img src="https://i.ytimg.com/vi/pC-N1CB_mYc/hqdefault.jpg" alt="" loading="lazy">
+            </button>
+          </div>
+          <h3>Camp Pioks, Křimice</h3>
+          <p class="work-meta">2026</p>
+        </article>
+
+        <article class="work-card">
+          <div class="video-frame">
+            <button class="video-play" type="button" data-youtube="a_bpjqhLzL8" aria-label="Lire la vidéo : Camp scouts, Grignols">
+              <img src="https://i.ytimg.com/vi/a_bpjqhLzL8/hqdefault.jpg" alt="" loading="lazy">
+            </button>
+          </div>
+          <h3>Camp scouts, Grignols</h3>
+          <p class="work-meta">2025</p>
+        </article>
+
+        <article class="work-card">
+          <div class="video-frame">
+            <button class="video-play" type="button" data-youtube="VYcUWn7IoPg" aria-label="Lire la vidéo : Camp scouts, Guidel">
+              <img src="https://i.ytimg.com/vi/VYcUWn7IoPg/hqdefault.jpg" alt="" loading="lazy">
+            </button>
+          </div>
+          <h3>Camp scouts, Guidel</h3>
+          <p class="work-meta">2024</p>
+        </article>
+
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ==============================
+     À PROPOS
+============================== -->
+
+<section class="section section-alt" id="apropos" aria-labelledby="apropos-title">
+  <div class="container">
+    <h2 class="section-title title-lime" id="apropos-title">À propos<span>.</span></h2>
+
+    <div class="about" style="margin-top:40px">
+      <div class="about-photo">
+        <img src="images/mathis-portrait.jpg" alt="Portrait de Mathis Slezakowa" loading="lazy">
+      </div>
+
+      <div>
+        <h3>Raconter des histoires, <span>en images.</span></h3>
+        <p>Je suis Mathis, journaliste et monteur vidéo. Je travaille le montage, le rythme et la narration, pour des créateurs YouTube, des comptes Instagram et TikTok, et des reportages.</p>
+        <p>D'un format à l'autre, je cherche la même chose : une histoire claire, qui tient le spectateur jusqu'au bout.</p>
+
+        <div class="about-tools">
+          <h4>Logiciels</h4>
+          <ul class="chips">
+            <li>Adobe Premiere Pro</li>
+            <li>DaVinci Resolve</li>
+            <li>Adobe InDesign</li>
+            <li>Insta360 Studio</li>
+          </ul>
+          <h4>Matériel</h4>
+          <p class="about-gear">iPhone 18 Pro, MacBook Pro, écran MSI Modern MD271UL, souris Logitech MX Master 4.</p>
         </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- PERSONNEL -->
-<section class="portfolio-section personal-section" id="personnel">
-  <div class="section-heading">
-    <h2>Personnel<span>.</span></h2>
-  </div>
-
-  <div class="personal-gallery" id="personal-gallery">
-
-    <article class="video-card">
-      <div class="video-frame">
-        <iframe src="https://www.youtube.com/embed/VYcUWn7IoPg" title="Camp Scouts - Guidel" loading="lazy" allowfullscreen></iframe>
       </div>
-      <div class="video-caption">
-        <h3>Camp Scouts - Guidel</h3>
-        <p>2024</p>
-      </div>
-    </article>
-
-    <article class="video-card">
-      <div class="video-frame">
-        <iframe src="https://www.youtube.com/embed/a_bpjqhLzL8" title="Camp Scouts - Grignols" loading="lazy" allowfullscreen></iframe>
-      </div>
-      <div class="video-caption">
-        <h3>Camp Scouts - Grignols</h3>
-        <p>2025</p>
-      </div>
-    </article>
-
-    <article class="video-card">
-      <div class="video-frame">
-        <iframe src="https://www.youtube.com/embed/l8-5jt7wCcg" title="Flora Loop - Publicité dans le cadre scolaire" loading="lazy" allowfullscreen></iframe>
-      </div>
-      <div class="video-caption">
-        <h3>Flora Loop - Publicité dans le cadre scolaire</h3>
-        <p>2025</p>
-      </div>
-    </article>
-
-    <article class="video-card">
-      <div class="video-frame">
-        <iframe src="https://www.youtube.com/embed/jDSoVvFHbdE" title="Espace Mental - Publicité" loading="lazy" allowfullscreen></iframe>
-      </div>
-      <div class="video-caption">
-        <h3>Espace Mental - Publicité</h3>
-        <p>2026</p>
-      </div>
-    </article>
-
-    <article class="video-card">
-      <div class="video-frame">
-        <iframe src="https://www.youtube.com/embed/pC-N1CB_mYc" title="Camp Pioks - Křimice" loading="lazy" allowfullscreen></iframe>
-      </div>
-      <div class="video-caption">
-        <h3>Camp Pioks - Křimice</h3>
-        <p>2026</p>
-      </div>
-    </article>
-
-    <article class="video-card">
-      <div class="video-frame">
-        <iframe src="https://www.youtube.com/embed/dROplpeWwsg" title="Les Friches dans le Nord - Reportage dans le cadre scolaire" loading="lazy" allowfullscreen></iframe>
-      </div>
-      <div class="video-caption">
-        <h3>Les Friches dans le Nord - Reportage dans le cadre scolaire</h3>
-        <p>2025</p>
-      </div>
-    </article>
-
-  </div>
-</section>
-
-<!-- À PROPOS -->
-<section class="portfolio-section about-section" id="apropos">
-  <div class="section-heading">
-    <h2>À propos<span>.</span></h2>
-  </div>
-
-  <div class="about-layout">
-    <div class="about-photo">
-      <img src="images/mathis-portrait.jpg" alt="Portrait de Mathis Slezakowa" loading="lazy">
-    </div>
-
-    <div class="about-content">
-      <h3>Raconter des histoires, <span>en images.</span></h3>
-      <p>Moi, c'est Mathis ! Passionné par la vidéo, j'aime donner vie aux idées à travers le montage, le rythme et la narration.</p>
-      <p>Entre journalisme, création de contenus et projets personnels, j'explore différents formats avec la même envie : raconter des histoires qui captent l'attention.</p>
-      <a href="#contact" class="about-link">Travaillons ensemble <span>↗</span></a>
-    </div>
-  </div>
-</section>
-
-<!-- MON MATÉRIEL -->
-<section class="portfolio-section gear-section" id="materiel">
-  <div class="section-heading">
-    <h2>Mon matériel<span>.</span></h2>
-  </div>
-
-  <div class="backpack-experience">
-    <div class="backpack-instruction">
-      <span class="instruction-dot"></span>
-      <span>Clique sur le sac pour faire apparaître mon matériel</span>
-    </div>
-
-    <div class="backpack-stage" id="backpack-stage">
-      <div class="backpack-items" id="backpack-items" inert>
-        <button class="backpack-object" type="button" data-gear="iphone" aria-label="iPhone 18 Pro">
-          <img src="images/iphone-18-pro.png" alt="iPhone 18 Pro">
-        </button>
-
-        <button class="backpack-object" type="button" data-gear="macbook" aria-label="MacBook Pro">
-          <img src="images/macbook-pro.png" alt="MacBook Pro">
-        </button>
-
-        <button class="backpack-object" type="button" data-gear="mouse" aria-label="Logitech MX Master 4">
-          <img src="images/mx-master-4.png" alt="Logitech MX Master 4">
-        </button>
-
-        <button class="backpack-object" type="button" data-gear="screen" aria-label="Écran MSI Modern MD271UL">
-          <img src="images/msi-md271ul.png" alt="Écran MSI Modern MD271UL">
-        </button>
-
-        <button class="backpack-object backpack-software" type="button" aria-label="Adobe Premiere Pro">
-          <span class="software-logo premiere-logo">Pr</span>
-          <span class="software-name">Premiere Pro</span>
-        </button>
-
-        <button class="backpack-object backpack-software" type="button" aria-label="DaVinci Resolve">
-          <span class="software-logo resolve-logo">DR</span>
-          <span class="software-name">DaVinci Resolve</span>
-        </button>
-
-        <button class="backpack-object backpack-software" type="button" aria-label="Adobe InDesign">
-          <span class="software-logo indesign-logo">Id</span>
-          <span class="software-name">InDesign</span>
-        </button>
-
-        <button class="backpack-object backpack-software" type="button" aria-label="Insta360 Studio">
-          <span class="software-logo insta-logo">360</span>
-          <span class="software-name">Insta360 Studio</span>
-        </button>
-      </div>
-
-      <button
-        class="backpack-bag"
-        id="backpack-bag"
-        type="button"
-        aria-controls="backpack-items"
-        aria-expanded="false"
-        aria-label="Ouvrir le sac"
-      >
-        <img class="bag-closed" src="images/sac-ferme.png" alt="">
-        <img class="bag-open" src="images/sac-ouvert.png" alt="">
-      </button>
     </div>
   </div>
 </section>
 
 </main>
 
-<!-- CONTACT -->
+<!-- ==============================
+     CONTACT
+============================== -->
+
 <footer class="site-footer" id="contact">
-  <h2 class="contact-title">Contact<span>.</span></h2>
+  <div class="container">
+    <h2 class="section-title title-lime">Contact<span>.</span></h2>
 
-  <div class="contact-intro">
-    <h3>Un projet en tête<span> ?</span></h3>
-    <p>Une vidéo à monter, une histoire à raconter ou simplement envie d'échanger ? N'hésite pas à me contacter !</p>
-  </div>
+    <div class="contact-head">
+      <h3>Un projet en tête<span> ?</span></h3>
+      <p>Une vidéo à monter, une histoire à raconter, ou simplement l'envie d'en parler : écrivez-moi.</p>
+    </div>
 
-  <div class="contact-grid">
-    <a class="contact-item" href="tel:+33621439604">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 11.19 18a19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.09 3.18 2 2 0 0 1 4.08 1h3a2 2 0 0 1 2 1.72c.12.96.34 1.9.65 2.8a2 2 0 0 1-.45 2.11L8.01 8.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.31 1.84.53 2.8.65A2 2 0 0 1 22 16.92z"/>
-      </svg>
-      <span>06 21 43 96 04</span>
-    </a>
+    <div class="contact-grid">
+      <a class="contact-item" href="mailto:mslezakowa@gmail.com">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg>
+        <span>mslezakowa@gmail.com</span>
+      </a>
 
-    <a class="contact-item" href="mailto:mslezakowa@gmail.com">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="2" y="4" width="20" height="16" rx="2"/>
-        <path d="m2 6 10 7 10-7"/>
-      </svg>
-      <span>mslezakowa@gmail.com</span>
-    </a>
+      <a class="contact-item" href="tel:+33621439604">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 11.19 18a19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.09 3.18 2 2 0 0 1 4.08 1h3a2 2 0 0 1 2 1.72c.12.96.34 1.9.65 2.8a2 2 0 0 1-.45 2.11L8.01 8.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.31 1.84.53 2.8.65A2 2 0 0 1 22 16.92z"/></svg>
+        <span>06 21 43 96 04</span>
+      </a>
 
-    <a class="contact-item" href="https://www.linkedin.com/in/mathis-slezakowa-4b3592253/" target="_blank" rel="noopener noreferrer">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="2" y="2" width="20" height="20" rx="2"/>
-        <path d="M7 10v7M7 7v.01M11 17v-7M11 13a3 3 0 0 1 6 0v4"/>
-      </svg>
-      <span>Mathis Slezakowa</span>
-    </a>
+      <a class="contact-item" href="https://www.linkedin.com/in/mathis-slezakowa-4b3592253/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2"/><path d="M7 10v7M7 7v.01M11 17v-7M11 13a3 3 0 0 1 6 0v4"/></svg>
+        <span>LinkedIn</span>
+      </a>
 
-    <a class="contact-item" href="https://www.instagram.com/mathis.slz/" target="_blank" rel="noopener noreferrer">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="2" y="2" width="20" height="20" rx="5"/>
-        <circle cx="12" cy="12" r="4"/>
-        <circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/>
-      </svg>
-      <span>mathis.slz</span>
-    </a>
-  </div>
+      <a class="contact-item" href="https://www.instagram.com/mathis.slz/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg>
+        <span>@mathis.slz</span>
+      </a>
+    </div>
 
-  <div class="footer-bottom">© 2026 — Mathis Slezakowa
-    <div class="legal-links">
-      <button type="button" data-legal-open="legal-notices">Mentions légales</button>
-      <button type="button" data-legal-open="privacy-policy">Politique de confidentialité</button>
+    <div class="footer-bottom">
+      <span>© 2026 Mathis Slezakowa</span>
+      <div class="legal-links">
+        <button type="button" data-legal-open="legal-notices">Mentions légales</button>
+        <button type="button" data-legal-open="privacy-policy">Politique de confidentialité</button>
+      </div>
     </div>
   </div>
 </footer>
 
+<!-- ==============================
+     MENTIONS LÉGALES
+     Version pour un site édité à titre non professionnel
+     (article 1-1, II de la loi LCEN) : l'adresse de l'éditeur
+     peut être omise si l'hébergeur dispose de son identité.
+     Si vous exercez comme indépendant (SIRET), ajoutez votre
+     adresse et votre numéro SIRET dans « Éditeur du site ».
+============================== -->
 
-<!-- Informations légales : sans modification des lecteurs vidéo -->
 <dialog class="legal-dialog" id="legal-notices" aria-labelledby="legal-notices-title">
   <div class="legal-dialog-content">
     <form method="dialog"><button class="legal-close" aria-label="Fermer">×</button></form>
     <h2 id="legal-notices-title">Mentions légales</h2>
+
     <h3>Éditeur du site</h3>
-    <p>Mathis Slezakowa — Portfolio personnel de journaliste et monteur vidéo.<br>
-    Contact : <a href="mailto:mslezakowa@gmail.com">mslezakowa@gmail.com</a>.<br>
-    Adresse postale de l'éditeur : [à compléter avant publication].</p>
+    <p>Mathis Slezakowa, portfolio personnel.<br>
+    Contact : <a href="mailto:mslezakowa@gmail.com">mslezakowa@gmail.com</a></p>
+
     <h3>Hébergement</h3>
-    <p>Site publié via Cloudflare Pages (à confirmer).<br>
-    Raison sociale et adresse de l'hébergeur : [à compléter et vérifier avant publication].</p>
+    <p>Cloudflare, Inc.<br>
+    101 Townsend St, San Francisco, CA 94107, États-Unis<br>
+    Téléphone : +1 650 319 8930</p>
+
     <h3>Propriété intellectuelle</h3>
-    <p>Les textes, éléments graphiques et réalisations présentés sur ce portfolio sont protégés par les droits de leurs titulaires respectifs. Les vidéos intégrées restent hébergées sur leurs plateformes d'origine et appartiennent à leurs ayants droit.</p>
+    <p>Les textes, éléments graphiques et réalisations présentés sur ce site sont protégés par les droits de leurs titulaires respectifs. Les vidéos restent hébergées sur leurs plateformes d'origine et appartiennent à leurs ayants droit.</p>
+
     <h3>Liens externes</h3>
-    <p>Le site propose des liens vers des plateformes et services tiers. Leur contenu et leurs pratiques de confidentialité relèvent de leurs éditeurs.</p>
+    <p>Ce site renvoie vers des plateformes tierces. Leur contenu et leurs pratiques de confidentialité relèvent de leurs éditeurs.</p>
   </div>
 </dialog>
+
+<!-- ==============================
+     CONFIDENTIALITÉ
+     À vérifier : si Cloudflare Web Analytics est activé
+     sur le Worker, modifiez le paragraphe « Mesure d'audience ».
+============================== -->
 
 <dialog class="legal-dialog" id="privacy-policy" aria-labelledby="privacy-policy-title">
   <div class="legal-dialog-content">
     <form method="dialog"><button class="legal-close" aria-label="Fermer">×</button></form>
     <h2 id="privacy-policy-title">Politique de confidentialité</h2>
-    <h3>Responsable du site</h3>
-    <p>Mathis Slezakowa — <a href="mailto:mslezakowa@gmail.com">mslezakowa@gmail.com</a>.</p>
+
+    <h3>Responsable</h3>
+    <p>Mathis Slezakowa, <a href="mailto:mslezakowa@gmail.com">mslezakowa@gmail.com</a></p>
+
     <h3>Prise de contact</h3>
-    <p>Lorsque vous me contactez par courriel, les informations que vous transmettez sont utilisées pour répondre à votre demande. Vous pouvez demander l'accès, la rectification ou la suppression de vos données en écrivant à l'adresse indiquée ci-dessus, sous réserve des obligations légales applicables.</p>
-    <h3>Contenus externes</h3>
-    <p>Ce site intègre directement des lecteurs YouTube et TikTok et utilise des ressources tierces, notamment Google Fonts et des images de profils externes. Dès le chargement de ces éléments, les fournisseurs concernés peuvent recevoir des informations techniques telles que votre adresse IP et déposer ou lire des traceurs selon leurs pratiques. Aucune fenêtre de consentement n'est actuellement affichée avant ces chargements.</p>
-    <p>Consultez les politiques de confidentialité des services concernés pour en savoir plus. L'intégration directe de ces lecteurs et ressources doit être examinée au regard des règles applicables aux traceurs et au consentement avant publication.</p>
-    <h3>Hébergement et journaux techniques</h3>
-    <p>L'hébergeur peut traiter des données techniques nécessaires à la mise à disposition et à la sécurité du site. Les durées de conservation et les éventuels outils de mesure d'audience restent à vérifier selon la configuration réelle de l'hébergement.</p>
+    <p>Si vous m'écrivez, les informations transmises servent uniquement à répondre à votre demande. Vous pouvez en demander l'accès, la rectification ou la suppression à l'adresse ci-dessus.</p>
+
+    <h3>Vidéos</h3>
+    <p>Les lecteurs YouTube et TikTok ne se chargent que lorsque vous cliquez sur une vidéo. Les vidéos YouTube sont lues en mode confidentialité renforcée (youtube-nocookie.com). Une fois la lecture lancée, la plateforme concernée peut recevoir votre adresse IP et appliquer ses propres règles de confidentialité.</p>
+
+    <h3>Ressources externes</h3>
+    <p>À l'ouverture de la page, les polices (Google Fonts), les vignettes des vidéos (serveurs d'images de YouTube) et certaines photos de profil (unavatar.io) sont chargées depuis des services tiers. Ces services reçoivent des données techniques, comme votre adresse IP. Ce site ne dépose lui-même aucun cookie.</p>
+
+    <h3>Mesure d'audience</h3>
+    <p>Ce site n'utilise pas d'outil de mesure d'audience.</p>
+
     <h3>Vos droits</h3>
-    <p>Selon la réglementation applicable, vous disposez notamment de droits d'accès, de rectification, d'effacement et d'opposition. Vous pouvez également saisir la CNIL : <a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer">www.cnil.fr</a>.</p>
+    <p>Vous disposez de droits d'accès, de rectification, d'effacement et d'opposition. Vous pouvez aussi saisir la CNIL : <a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer">www.cnil.fr</a>.</p>
   </div>
 </dialog>
 
 <script>
 document.addEventListener("DOMContentLoaded", () => {
 
-  /* Ouverture des deux fenêtres légales */
-  document.querySelectorAll('[data-legal-open]').forEach(button => {
-    button.addEventListener('click', () => {
+  /* Vidéos : le lecteur ne se charge qu'au clic */
+  document.querySelectorAll(".video-play").forEach(button => {
+    button.addEventListener("click", () => {
+      const frame = button.closest(".video-frame");
+      const iframe = document.createElement("iframe");
+      const youtubeId = button.dataset.youtube;
+      const tiktokId = button.dataset.tiktok;
+
+      if (youtubeId) {
+        iframe.src = "https://www.youtube-nocookie.com/embed/" + youtubeId + "?autoplay=1&rel=0";
+      } else if (tiktokId) {
+        frame.classList.add("is-vertical");
+        iframe.src = "https://www.tiktok.com/player/v1/" + tiktokId + "?controls=1&autoplay=1";
+      } else {
+        return;
+      }
+
+      iframe.title = button.getAttribute("aria-label").replace("Lire la vidéo", "Vidéo");
+      iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      iframe.allowFullscreen = true;
+      button.replaceWith(iframe);
+      iframe.focus();
+    });
+  });
+
+  /* Fenêtres légales */
+  document.querySelectorAll("[data-legal-open]").forEach(button => {
+    button.addEventListener("click", () => {
       const dialog = document.getElementById(button.dataset.legalOpen);
       if (dialog && !dialog.open) dialog.showModal();
     });
   });
-  document.querySelectorAll('.legal-dialog').forEach(dialog => {
-    dialog.addEventListener('click', event => {
+
+  document.querySelectorAll(".legal-dialog").forEach(dialog => {
+    dialog.addEventListener("click", event => {
       if (event.target === dialog) dialog.close();
     });
   });
-
-
-  /* ========================================
-     PARAMÈTRES GÉNÉRAUX
-  ======================================== */
-
-  const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  );
-
-  const mobileMode = window.matchMedia(
-    "(max-width: 700px)"
-  );
-
-  const isMobile = () => mobileMode.matches;
-
-  const TWO_PI = Math.PI * 2;
-
-  /* ========================================
-     COLLABORATIONS
-     ORDINATEUR : ROTATION 3D
-     MOBILE : CARROUSEL TACTILE
-  ======================================== */
-
-  const trust = document.querySelector(".trust-grid");
-
-  if (trust) {
-
-    const cards = [
-      ...trust.querySelectorAll(".trust-card")
-    ];
-
-    const count = cards.length;
-
-    let angle = 0;
-    let lastFrame = 0;
-    let visible = true;
-    let paused = false;
-    let wasMobile = null;
-
-    function resetTrustMobile() {
-
-      cards.forEach(card => {
-
-        card.style.removeProperty("--x");
-        card.style.removeProperty("--z");
-        card.style.removeProperty("--scale");
-        card.style.removeProperty("--rotate");
-        card.style.removeProperty("--depth");
-
-        card.style.opacity = "";
-        card.style.filter = "";
-
-        card.classList.remove("is-focused");
-        card.classList.add("is-visible");
-
-        card.tabIndex = 0;
-
-      });
-
-    }
-
-    function drawTrust() {
-
-      if (isMobile()) {
-        return;
-      }
-
-      const width = trust.clientWidth;
-
-      const spacing = Math.min(
-        260,
-        Math.max(105, width * 0.24)
-      );
-
-      const radius = spacing * 1.9;
-
-      cards.forEach((card, i) => {
-
-        const theta =
-          angle + i * TWO_PI / count;
-
-        const horizontal = Math.sin(theta);
-        const depth = Math.cos(theta);
-
-        const closeness =
-          (depth + 1) / 2;
-
-        card.style.setProperty(
-          "--x",
-          horizontal * radius + "px"
-        );
-
-        card.style.setProperty(
-          "--z",
-          -260 * (1 - closeness) + "px"
-        );
-
-        card.style.setProperty(
-          "--scale",
-          0.55 + closeness * 0.63
-        );
-
-        card.style.setProperty(
-          "--rotate",
-          -horizontal * 28 + "deg"
-        );
-
-        card.style.setProperty(
-          "--depth",
-          Math.round(closeness * 100)
-        );
-
-        card.style.opacity = Math.max(
-          0,
-          0.12 + closeness * 0.88
-        );
-
-        card.style.filter =
-          `blur(${(1 - closeness) * 3}px)`;
-
-        const isVisible = closeness > 0.3;
-
-        card.classList.toggle(
-          "is-visible",
-          isVisible
-        );
-
-        card.classList.toggle(
-          "is-focused",
-          closeness > 0.96
-        );
-
-        card.tabIndex = isVisible ? 0 : -1;
-
-      });
-
-    }
-
-    function updateTrustMode() {
-
-      const mobile = isMobile();
-
-      if (wasMobile === mobile) {
-        return;
-      }
-
-      wasMobile = mobile;
-
-      if (mobile) {
-        resetTrustMobile();
-      } else {
-        drawTrust();
-      }
-
-    }
-
-    function animateTrust(timestamp) {
-
-      if (!lastFrame) {
-        lastFrame = timestamp;
-      }
-
-      const dt = Math.min(
-        timestamp - lastFrame,
-        50
-      );
-
-      lastFrame = timestamp;
-
-      updateTrustMode();
-
-      if (
-        !isMobile() &&
-        !paused &&
-        visible &&
-        !document.hidden &&
-        !reducedMotion.matches
-      ) {
-
-        angle += dt * 0.00020;
-
-        drawTrust();
-
-      }
-
-      requestAnimationFrame(animateTrust);
-
-    }
-
-    trust.addEventListener(
-      "mouseenter",
-      () => paused = true
-    );
-
-    trust.addEventListener(
-      "mouseleave",
-      () => paused = false
-    );
-
-    trust.addEventListener(
-      "focusin",
-      () => paused = true
-    );
-
-    trust.addEventListener(
-      "focusout",
-      () => paused = false
-    );
-
-    if ("IntersectionObserver" in window) {
-
-      const observer = new IntersectionObserver(
-        entries => {
-
-          visible = entries[0].isIntersecting;
-
-        },
-        {
-          threshold: 0.05
-        }
-      );
-
-      observer.observe(trust);
-
-    }
-
-    window.addEventListener(
-      "resize",
-      () => {
-
-        updateTrustMode();
-
-        if (!isMobile()) {
-          drawTrust();
-        }
-
-      },
-      {
-        passive: true
-      }
-    );
-
-    updateTrustMode();
-
-    requestAnimationFrame(animateTrust);
-
-  }
-
-  /* ========================================
-     SATURNE / ORBITES VIDÉO
-
-     ORDINATEUR :
-     - Rotation automatique
-     - Profondeur 3D
-     - Rotation avec la souris
-     - Pause au survol
-
-     MOBILE :
-     - Carrousel horizontal
-     - Toutes les vidéos accessibles
-     - Aucun déplacement 3D
-  ======================================== */
-
-  function createOrbit(ringId) {
-
-    const ring = document.getElementById(ringId);
-
-
-    if (!ring) {
-      return;
-    }
-
-    const scene = ring.closest(".orbit-scene");
-
-    const cards = [
-      ...ring.querySelectorAll(".orbit-card")
-    ];
-
-    const count = cards.length;
-
-    if (!count) {
-      return;
-    }
-
-    let angle = 0;
-    let lastFrame = 0;
-
-    let paused = false;
-    let visible = true;
-    let dragging = false;
-
-    let pointerStartX = 0;
-    let previousPointerX = 0;
-
-    let wasMobile = null;
-
-    /* ----------------------------------------
-       RÉINITIALISATION MOBILE
-    ---------------------------------------- */
-
-    function resetOrbitMobile() {
-
-      ring.classList.remove("is-dragging");
-
-      dragging = false;
-
-      cards.forEach(card => {
-
-        card.style.removeProperty("--x");
-        card.style.removeProperty("--y");
-        card.style.removeProperty("--z");
-        card.style.removeProperty("--scale");
-        card.style.removeProperty("--rotate");
-        card.style.removeProperty("--opacity");
-        card.style.removeProperty("--blur");
-
-        card.classList.remove("is-front");
-
-        card.tabIndex = 0;
-
-        card.querySelectorAll("iframe").forEach(
-          iframe => {
-
-            iframe.style.pointerEvents = "auto";
-            iframe.tabIndex = 0;
-
-          }
-        );
-
-      });
-
-    }
-
-    /* ----------------------------------------
-       DESSIN DE L'ORBITE ORDINATEUR
-    ---------------------------------------- */
-
-    function drawOrbit() {
-
-      if (isMobile()) {
-        return;
-      }
-
-      const sceneWidth = scene.clientWidth;
-      const sceneHeight = scene.clientHeight;
-
-      const radiusX = Math.min(
-        sceneWidth * 0.38,
-        570
-      );
-
-      const radiusY = Math.min(
-        sceneHeight * 0.23,
-        175
-      );
-
-      const frontDepth = 0.5;
-
-      cards.forEach((card, i) => {
-
-        const theta =
-          angle + i * TWO_PI / count;
-
-        const horizontal = Math.sin(theta);
-        const depth = Math.cos(theta);
-
-        const closeness =
-          (depth + 1) / 2;
-
-        const x = horizontal * radiusX;
-        const y = -depth * radiusY * 0.30;
-
-        const scale =
-          0.55 + closeness * 0.55;
-
-        const opacity =
-          0.20 + closeness * 0.80;
-
-        const blur =
-          (1 - closeness) * 2.5;
-
-        const rotate =
-          -horizontal * 13;
-
-        card.style.setProperty(
-          "--x",
-          x + "px"
-        );
-
-        card.style.setProperty(
-          "--y",
-          y + "px"
-        );
-
-        card.style.setProperty(
-          "--scale",
-          scale
-        );
-
-        card.style.setProperty(
-          "--opacity",
-          opacity
-        );
-
-        card.style.setProperty(
-          "--blur",
-          blur + "px"
-        );
-
-        card.style.setProperty(
-          "--rotate",
-          rotate + "deg"
-        );
-
-        card.style.setProperty(
-          "--z",
-          Math.round(closeness * 100)
-        );
-
-        const isFront =
-          closeness > frontDepth;
-
-        card.classList.toggle(
-          "is-front",
-          isFront
-        );
-
-        card.tabIndex = isFront ? 0 : -1;
-
-        card.querySelectorAll("iframe").forEach(
-          iframe => {
-
-            iframe.style.pointerEvents =
-              isFront ? "auto" : "none";
-
-            iframe.tabIndex =
-              isFront ? 0 : -1;
-
-          }
-        );
-
-      });
-
-    }
-
-    /* ----------------------------------------
-       BASCULE ORDINATEUR / MOBILE
-    ---------------------------------------- */
-
-    function updateOrbitMode() {
-
-      const mobile = isMobile();
-
-      if (wasMobile === mobile) {
-        return;
-      }
-
-      wasMobile = mobile;
-
-      if (mobile) {
-
-        resetOrbitMobile();
-
-      } else {
-
-        drawOrbit();
-
-      }
-
-    }
-
-    /* ----------------------------------------
-       ANIMATION AUTOMATIQUE
-    ---------------------------------------- */
-
-    function animateOrbit(timestamp) {
-
-      if (!lastFrame) {
-        lastFrame = timestamp;
-      }
-
-      const dt = Math.min(
-        timestamp - lastFrame,
-        50
-      );
-
-      lastFrame = timestamp;
-
-      updateOrbitMode();
-
-      if (
-        !isMobile() &&
-        !paused &&
-        !dragging &&
-        visible &&
-        !document.hidden &&
-        !reducedMotion.matches
-      ) {
-
-        angle += dt * 0.00017;
-
-        drawOrbit();
-
-      }
-
-      requestAnimationFrame(animateOrbit);
-
-    }
-
-    /* ----------------------------------------
-       PAUSE AU SURVOL
-    ---------------------------------------- */
-
-    ring.addEventListener(
-      "mouseenter",
-      () => {
-
-        if (!isMobile()) {
-          paused = true;
-        }
-
-      }
-    );
-
-    ring.addEventListener(
-      "mouseleave",
-      () => {
-
-        if (!isMobile() && !dragging) {
-          paused = false;
-        }
-
-      }
-    );
-
-    ring.addEventListener(
-      "focusin",
-      () => {
-
-        if (!isMobile()) {
-          paused = true;
-        }
-
-      }
-    );
-
-    ring.addEventListener(
-      "focusout",
-      event => {
-
-        if (
-          !isMobile() &&
-          !ring.contains(event.relatedTarget)
-        ) {
-
-          paused = false;
-
-        }
-
-      }
-    );
-
-    /* ----------------------------------------
-       ROTATION MANUELLE À LA SOURIS
-       UNIQUEMENT SUR ORDINATEUR
-    ---------------------------------------- */
-
-    ring.addEventListener(
-      "pointerdown",
-      event => {
-
-        if (isMobile()) {
-          return;
-        }
-
-        if (event.pointerType === "touch") {
-          return;
-        }
-
-        if (
-          event.target.closest(
-            "iframe, button, a"
-          )
-        ) {
-          return;
-        }
-
-        dragging = true;
-        paused = true;
-
-        pointerStartX = event.clientX;
-        previousPointerX = event.clientX;
-
-        ring.classList.add("is-dragging");
-
-        if (ring.setPointerCapture) {
-
-          ring.setPointerCapture(
-            event.pointerId
-          );
-
-        }
-
-      }
-    );
-
-    ring.addEventListener(
-      "pointermove",
-      event => {
-
-        if (
-          !dragging ||
-          isMobile()
-        ) {
-          return;
-        }
-
-        const deltaX =
-          event.clientX - previousPointerX;
-
-        previousPointerX = event.clientX;
-
-        angle += deltaX * 0.005;
-
-        drawOrbit();
-
-      }
-    );
-
-    function stopDragging() {
-
-      if (!dragging) {
-        return;
-      }
-
-      dragging = false;
-
-      ring.classList.remove("is-dragging");
-
-      if (!ring.matches(":hover")) {
-        paused = false;
-      }
-
-    }
-
-    ring.addEventListener(
-      "pointerup",
-      stopDragging
-    );
-
-    ring.addEventListener(
-      "pointercancel",
-      stopDragging
-    );
-
-    ring.addEventListener(
-      "lostpointercapture",
-      stopDragging
-    );
-
-    /* ----------------------------------------
-       VISIBILITÉ À L'ÉCRAN
-    ---------------------------------------- */
-
-    if ("IntersectionObserver" in window) {
-
-      const observer = new IntersectionObserver(
-        entries => {
-
-          visible = entries[0].isIntersecting;
-
-        },
-        {
-          threshold: 0.05
-        }
-      );
-
-      observer.observe(scene);
-
-    }
-
-    /* ----------------------------------------
-       REDIMENSIONNEMENT
-    ---------------------------------------- */
-
-    window.addEventListener(
-      "resize",
-      () => {
-
-        updateOrbitMode();
-
-        if (!isMobile()) {
-          drawOrbit();
-        }
-
-      },
-      {
-        passive: true
-      }
-
-    );
-
-    /* ----------------------------------------
-       LANCEMENT
-    ---------------------------------------- */
-
-    updateOrbitMode();
-
-    requestAnimationFrame(animateOrbit);
-
-  }
-
-  /* Création des deux orbites */
-
-  createOrbit("journalism-ring");
-  createOrbit("social-ring");
-
-  /* ========================================
-     PROJETS PERSONNELS
-     DÉFILEMENT AUTOMATIQUE
-
-     ORDINATEUR :
-     Défilement lent et continu.
-
-     MOBILE :
-     Défilement manuel avec le doigt.
-  ======================================== */
-
-  const gallery = document.getElementById(
-    "personal-gallery"
-  );
-
-  if (gallery) {
-
-    let lastFrame = 0;
-    let paused = false;
-    let visible = true;
-
-    let userInteracting = false;
-
-    const speed = 0.035;
-
-    function animateGallery(timestamp) {
-
-      if (!lastFrame) {
-        lastFrame = timestamp;
-      }
-
-      const dt = Math.min(
-        timestamp - lastFrame,
-        50
-      );
-
-      lastFrame = timestamp;
-
-      if (
-        !isMobile() &&
-        !paused &&
-        !userInteracting &&
-        visible &&
-        !document.hidden &&
-        !reducedMotion.matches
-      ) {
-
-        const maxScroll =
-          gallery.scrollWidth -
-          gallery.clientWidth;
-
-        if (maxScroll > 0) {
-
-          gallery.scrollLeft += dt * speed;
-
-          if (
-            gallery.scrollLeft >= maxScroll - 1
-          ) {
-
-            gallery.scrollLeft = 0;
-
-          }
-
-        }
-
-      }
-
-      requestAnimationFrame(animateGallery);
-
-    }
-
-    gallery.addEventListener(
-      "mouseenter",
-      () => paused = true
-    );
-
-    gallery.addEventListener(
-      "mouseleave",
-      () => paused = false
-    );
-
-    gallery.addEventListener(
-      "focusin",
-      () => paused = true
-    );
-
-    gallery.addEventListener(
-      "focusout",
-      event => {
-
-        if (
-          !gallery.contains(event.relatedTarget)
-        ) {
-
-          paused = false;
-
-        }
-
-      }
-    );
-
-    gallery.addEventListener(
-      "pointerdown",
-      () => userInteracting = true
-    );
-
-    window.addEventListener(
-      "pointerup",
-      () => userInteracting = false
-    );
-
-    window.addEventListener(
-      "pointercancel",
-      () => userInteracting = false
-    );
-
-    if ("IntersectionObserver" in window) {
-
-      const observer = new IntersectionObserver(
-        entries => {
-
-          visible = entries[0].isIntersecting;
-
-        },
-        {
-          threshold: 0.05
-        }
-      );
-
-      observer.observe(gallery);
-
-    }
-
-    requestAnimationFrame(animateGallery);
-
-  }
-
-  /* ========================================
-     SAC À DOS INTERACTIF
-
-     ORDINATEUR :
-     Les objets sortent autour du sac.
-
-     MOBILE :
-     Les objets apparaissent en grille.
-  ======================================== */
-
-  const backpackStage = document.getElementById(
-    "backpack-stage"
-  );
-
-  const backpackBag = document.getElementById(
-    "backpack-bag"
-  );
-
-  const backpackItems = document.getElementById(
-    "backpack-items"
-  );
-
-  if (
-    backpackStage &&
-    backpackBag &&
-    backpackItems
-  ) {
-
-    function setBackpackState(open) {
-
-      backpackStage.classList.toggle(
-        "is-open",
-        open
-      );
-
-      backpackBag.setAttribute(
-        "aria-expanded",
-        String(open)
-      );
-
-      backpackBag.setAttribute(
-        "aria-label",
-        open ? "Fermer le sac" : "Ouvrir le sac"
-      );
-
-      backpackItems.inert = !open;
-
-    }
-
-    backpackBag.addEventListener(
-      "click",
-      () => {
-
-        const open = !backpackStage.classList.contains(
-          "is-open"
-        );
-
-        setBackpackState(open);
-
-      }
-    );
-
-    setBackpackState(false);
-
-  }
 
 });
 </script>
